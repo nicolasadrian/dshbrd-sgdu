@@ -18957,20 +18957,10 @@ async function renderLFIPlanFases() {
                         ${f.con_disposicion}
                     </span>
                 </td>
-                <td style="padding: 10px 12px; text-align: center; background: #fffbeb; border-right: 1px solid #fef3c7;">
-                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
-                        <span style="background: ${fFaltaDispo > 0 ? '#fef3c7' : '#f8fafc'}; color: ${fFaltaDispo > 0 ? '#b45309' : '#94a3b8'}; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                            ${fFaltaDispo}
-                        </span>
-                        ${fFaltaDispo > 0 ? `
-                            <button onclick="downloadBarrioLFIPdfs('${f.barrio.replace(/'/g, "\\'")}', 'fase_${f.fase}')" 
-                                class="btn-pdf-export"
-                                title="Exportar todas las ${fFaltaDispo} manzanas aprobadas sin disposición de ${f.barrio} en un único archivo PDF"
-                                style="background: #dc2626; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s; box-shadow: 0 1px 2px rgba(220,38,38,0.2);">
-                                <i class="fa-solid fa-file-pdf"></i> PDF
-                            </button>
-                        ` : ''}
-                    </div>
+                <td style="padding: 12px 14px; text-align: center; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    <span style="background: ${fFaltaDispo > 0 ? '#fef3c7' : '#f8fafc'}; color: ${fFaltaDispo > 0 ? '#b45309' : '#94a3b8'}; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                        ${fFaltaDispo}
+                    </span>
                 </td>
                 <td style="padding: 12px 14px; text-align: center; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
                     <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
@@ -18981,8 +18971,21 @@ async function renderLFIPlanFases() {
                 <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
                     ${renderStackedBar(f.total, f.aprobadas, f.revision)}
                 </td>
-                <td style="padding: 12px 14px; text-align: center;">
+                <td style="padding: 12px 14px; text-align: center; border-right: 2px solid #cbd5e1;">
                     ${plazoBadge}
+                </td>
+                <td style="padding: 8px 10px; text-align: center;">
+                    ${fFaltaDispo > 0 ? `
+                        <button onclick="downloadBarrioLFIPdfs('${f.barrio.replace(/'/g, "\\'")}', 'fase_${f.fase}')" 
+                            title="Exportar todas las ${fFaltaDispo} manzanas aprobadas sin disposición de ${f.barrio} en un único archivo PDF"
+                            style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; width: 34px; height: 34px; border-radius: 8px; font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                            onmouseover="this.style.background='#dc2626'; this.style.color='#ffffff';"
+                            onmouseout="this.style.background='#fee2e2'; this.style.color='#dc2626';">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </button>
+                    ` : `
+                        <span style="color: #cbd5e1;" title="No hay manzanas aprobadas sin disposición"><i class="fa-solid fa-file-pdf" style="font-size: 1.05rem; opacity: 0.35;"></i></span>
+                    `}
                 </td>
             </tr>
         `;
@@ -19018,18 +19021,8 @@ async function renderLFIPlanFases() {
                 <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem; background: #faf5ff; border-right: 1px solid #f3e8ff;">
                     ${sumPlanDispo.toLocaleString('es-AR')}
                 </td>
-                <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; background: #fffbeb; border-right: 1px solid #fef3c7;">
-                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
-                        <span>${sumPlanFaltaDispo.toLocaleString('es-AR')}</span>
-                        ${sumPlanFaltaDispo > 0 ? `
-                            <button onclick="downloadBarrioLFIPdfs('Plan_8_Fases_Consolidado', 'plan_8_fases')" 
-                                class="btn-pdf-export"
-                                title="Exportar todas las ${sumPlanFaltaDispo} manzanas aprobadas sin disposición del Plan 8 Fases en un único archivo PDF"
-                                style="background: #b45309; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s;">
-                                <i class="fa-solid fa-file-pdf"></i> PDF
-                            </button>
-                        ` : ''}
-                    </div>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    ${sumPlanFaltaDispo.toLocaleString('es-AR')}
                 </td>
                 <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
                     ${sumPlanC3D.toLocaleString('es-AR')}
@@ -19038,8 +19031,21 @@ async function renderLFIPlanFases() {
                 <td style="padding: 14px 16px; text-align: center; border-right: 1px solid #e2e8f0;">
                     ${renderStackedBar(sumPlanTotal, sumPlanAprob, sumPlanRev)}
                 </td>
-                <td style="padding: 14px 16px; text-align: center; color: var(--primary); font-size: 0.8rem; font-weight: 700;">
+                <td style="padding: 14px 16px; text-align: center; color: var(--primary); font-size: 0.8rem; font-weight: 700; border-right: 2px solid #cbd5e1;">
                     Plan 8 Fases
+                </td>
+                <td style="padding: 8px 10px; text-align: center;">
+                    ${sumPlanFaltaDispo > 0 ? `
+                        <button onclick="downloadBarrioLFIPdfs('Plan_8_Fases_Consolidado', 'plan_8_fases')" 
+                            title="Exportar todas las ${sumPlanFaltaDispo} manzanas aprobadas sin disposición del Plan 8 Fases en un único archivo PDF"
+                            style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; width: 34px; height: 34px; border-radius: 8px; font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                            onmouseover="this.style.background='#dc2626'; this.style.color='#ffffff';"
+                            onmouseout="this.style.background='#fee2e2'; this.style.color='#dc2626';">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </button>
+                    ` : `
+                        <span style="color: #cbd5e1;"><i class="fa-solid fa-file-pdf" style="font-size: 1.05rem; opacity: 0.35;"></i></span>
+                    `}
                 </td>
             </tr>
         `;
@@ -19097,20 +19103,10 @@ async function renderLFIPlanFases() {
                             ${b.con_disposicion}
                         </span>
                     </td>
-                    <td style="padding: 10px 12px; text-align: center; background: #fffbeb; border-right: 1px solid #fef3c7;">
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
-                            <span style="background: ${bFaltaDispo > 0 ? '#fef3c7' : '#f8fafc'}; color: ${bFaltaDispo > 0 ? '#b45309' : '#94a3b8'}; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                                ${bFaltaDispo}
-                            </span>
-                            ${bFaltaDispo > 0 ? `
-                                <button onclick="downloadBarrioLFIPdfs('${b.barrio.replace(/'/g, "\\'")}', 'resto_${encodeURIComponent(b.barrio)}')" 
-                                    class="btn-pdf-export"
-                                    title="Exportar todas las ${bFaltaDispo} manzanas aprobadas sin disposición de ${b.barrio} en un único archivo PDF"
-                                    style="background: #dc2626; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s; box-shadow: 0 1px 2px rgba(220,38,38,0.2);">
-                                    <i class="fa-solid fa-file-pdf"></i> PDF
-                                </button>
-                            ` : ''}
-                        </div>
+                    <td style="padding: 12px 14px; text-align: center; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                        <span style="background: ${bFaltaDispo > 0 ? '#fef3c7' : '#f8fafc'}; color: ${bFaltaDispo > 0 ? '#b45309' : '#94a3b8'}; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                            ${bFaltaDispo}
+                        </span>
                     </td>
                     <td style="padding: 12px 14px; text-align: center; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
                         <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
@@ -19121,10 +19117,23 @@ async function renderLFIPlanFases() {
                     <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
                         ${renderStackedBar(b.total, b.aprobadas, b.revision)}
                     </td>
-                    <td style="padding: 12px 14px; text-align: center;">
+                    <td style="padding: 12px 14px; text-align: center; border-right: 2px solid #cbd5e1;">
                         <span style="background: #f1f5f9; color: #64748b; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 4px;">
                             <i class="fa-solid fa-clock-rotate-left"></i> Fuera de fase
                         </span>
+                    </td>
+                    <td style="padding: 8px 10px; text-align: center;">
+                        ${bFaltaDispo > 0 ? `
+                            <button onclick="downloadBarrioLFIPdfs('${b.barrio.replace(/'/g, "\\'")}', 'resto_${encodeURIComponent(b.barrio)}')" 
+                                title="Exportar todas las ${bFaltaDispo} manzanas aprobadas sin disposición de ${b.barrio} en un único archivo PDF"
+                                style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; width: 34px; height: 34px; border-radius: 8px; font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                                onmouseover="this.style.background='#dc2626'; this.style.color='#ffffff';"
+                                onmouseout="this.style.background='#fee2e2'; this.style.color='#dc2626';">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </button>
+                        ` : `
+                            <span style="color: #cbd5e1;" title="No hay manzanas aprobadas sin disposición"><i class="fa-solid fa-file-pdf" style="font-size: 1.05rem; opacity: 0.35;"></i></span>
+                        `}
                     </td>
                 </tr>`;
             }).join('');
@@ -19158,18 +19167,8 @@ async function renderLFIPlanFases() {
                 <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem; background: #faf5ff; border-right: 1px solid #f3e8ff;">
                     ${restoDispoGlobal.toLocaleString('es-AR')}
                 </td>
-                <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; background: #fffbeb; border-right: 1px solid #fef3c7;">
-                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
-                        <span>${restoFaltaDispoGlobal.toLocaleString('es-AR')}</span>
-                        ${restoFaltaDispoGlobal > 0 ? `
-                            <button onclick="downloadBarrioLFIPdfs('Resto_Ciudad_Consolidado', 'resto_total')" 
-                                class="btn-pdf-export"
-                                title="Exportar todas las ${restoFaltaDispoGlobal} manzanas aprobadas sin disposición de Resto de la Ciudad en un único archivo PDF"
-                                style="background: #b45309; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s;">
-                                <i class="fa-solid fa-file-pdf"></i> PDF
-                            </button>
-                        ` : ''}
-                    </div>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    ${restoFaltaDispoGlobal.toLocaleString('es-AR')}
                 </td>
                 <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
                     ${restoC3DGlobal.toLocaleString('es-AR')}
@@ -19178,8 +19177,21 @@ async function renderLFIPlanFases() {
                 <td style="padding: 14px 16px; text-align: center; border-right: 1px solid #e2e8f0;">
                     ${renderStackedBar(restoTotalGlobal, restoAprobGlobal, restoRevGlobal)}
                 </td>
-                <td style="padding: 14px 16px; text-align: center; color: #64748b; font-size: 0.8rem; font-weight: 700;">
+                <td style="padding: 14px 16px; text-align: center; color: #64748b; font-size: 0.8rem; font-weight: 700; border-right: 2px solid #cbd5e1;">
                     Fuera de Plan
+                </td>
+                <td style="padding: 8px 10px; text-align: center;">
+                    ${restoFaltaDispoGlobal > 0 ? `
+                        <button onclick="downloadBarrioLFIPdfs('Resto_Ciudad_Consolidado', 'resto_total')" 
+                            title="Exportar todas las ${restoFaltaDispoGlobal} manzanas aprobadas sin disposición de Resto de la Ciudad en un único archivo PDF"
+                            style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; width: 34px; height: 34px; border-radius: 8px; font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                            onmouseover="this.style.background='#dc2626'; this.style.color='#ffffff';"
+                            onmouseout="this.style.background='#fee2e2'; this.style.color='#dc2626';">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </button>
+                    ` : `
+                        <span style="color: #cbd5e1;"><i class="fa-solid fa-file-pdf" style="font-size: 1.05rem; opacity: 0.35;"></i></span>
+                    `}
                 </td>
             </tr>
         `;
