@@ -18260,8 +18260,13 @@ function calculateLFIStats() {
     if (elEnCurso) elEnCurso.innerText = enCurso.toLocaleString('es-AR');
     if (elRevision) elRevision.innerText = revision.toLocaleString('es-AR');
     if (elAprobadas) elAprobadas.innerText = aprobadas.toLocaleString('es-AR');
+    const faltaDispo = Math.max(0, aprobadas - conDisposicion);
     if (elDisposicion) elDisposicion.innerText = conDisposicion.toLocaleString('es-AR');
     if (elCiudad3d) elCiudad3d.innerText = ciudad3D.toLocaleString('es-AR');
+    const elSiDispo = document.getElementById('kpi-lfi-si-disposicion');
+    const elFaltaDispo = document.getElementById('kpi-lfi-falta-disposicion');
+    if (elSiDispo) elSiDispo.innerText = conDisposicion.toLocaleString('es-AR');
+    if (elFaltaDispo) elFaltaDispo.innerText = faltaDispo.toLocaleString('es-AR');
     
     const elPctPendientes = document.getElementById('kpi-lfi-pct-pendientes');
     const elPctEnCurso = document.getElementById('kpi-lfi-pct-en-curso');
@@ -18532,6 +18537,210 @@ function renderLFIRevision() {
     }).join('');
 }
 
+
+/**
+ * Exporta en un único archivo PDF compilado todas las fichas técnicas A3
+ * de las manzanas aprobadas que aún no tienen disposición para el barrio o fase seleccionada.
+ */
+async function downloadBarrioLFIPdfs(barrioName, cacheKey) {
+    const cache = window._lfiMzasSinDispoCache || {};
+    let manzanas = cache[cacheKey];
+
+    // Si no está en cache por key, filtrar directamente de c3dTronerasRawData
+    if (!manzanas || manzanas.length === 0) {
+        const normalize = (str) => (!str ? '' : str.toString().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toUpperCase().trim());
+        const bNorm = normalize(barrioName);
+        manzanas = (c3dTronerasRawData || []).filter(r => {
+            const rowBNorm = normalize(r.barrio);
+            const est = (r.estado || '').toLowerCase().trim();
+            const isAprob = est === 'subir a ciudad 3d' || est === 'aprobado' || est === 'aprobada';
+            const hasDispo = !!(r.disposicion && r.disposicion.trim() !== '');
+            return isAprob && !hasDispo && (rowBNorm.includes(bNorm) || bNorm.includes(rowBNorm));
+        }).map(r => ({ seccion: r.seccion, manzana: r.manzana }));
+    }
+
+    if (!manzanas || manzanas.length === 0) {
+        alert(`No hay manzanas aprobadas sin disposición registradas para ${barrioName}.`);
+        return;
+    }
+
+    const token = localStorage.getItem('sgdu_token') || localStorage.getItem('authToken') || (typeof authToken !== 'undefined' ? authToken : '');
+
+    let modal = document.getElementById('pdf-download-progress-modal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'pdf-download-progress-modal';
+        modal.style.cssText = `
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        `;
+        document.body.appendChild(modal);
+    }
+
+    modal.innerHTML = `
+        <div class="modal-content" style="max-width: 520px; width: 90%; border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); border: none;">
+            <div class="modal-header" style="background: #991b1b; color: white; padding: 1.25rem 1.75rem; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-file-pdf"></i> Compilando Fichas en PDF Único
+                    </h2>
+                    <p style="margin: 0.2rem 0 0 0; font-size: 0.85rem; color: #fecaca; opacity: 0.9;">
+                        Barrio / Selección: <b>${barrioName}</b> (${manzanas.length} manzanas)
+                    </p>
+                </div>
+                <button type="button" onclick="document.getElementById('pdf-download-progress-modal').style.display='none'" style="background: none; border: none; color: #fecaca; cursor: pointer; font-size: 1.25rem;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 2rem 1.75rem 1.75rem 1.75rem; text-align: center; background: #ffffff;">
+                <div style="font-size: 2.2rem; color: #dc2626; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-layer-group fa-bounce"></i>
+                </div>
+                <div style="background: #f1f5f9; border-radius: 9999px; height: 12px; padding: 2px; margin: 0 0 1.25rem 0; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);">
+                    <div id="pdf-progress-bar-fill" style="width: 5%; height: 100%; background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%); border-radius: 9999px; transition: width 0.3s ease;"></div>
+                </div>
+                <div id="pdf-progress-status-text" style="font-size: 0.9rem; color: #334155; font-weight: 600; min-height: 2.5em; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="color: #dc2626;"></i>
+                    <span>Iniciando compilación de ${manzanas.length} fichas técnicas...</span>
+                </div>
+                <div id="pdf-progress-subtext" style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">
+                    Se unificarán las manzanas aprobadas que aún no tienen disposición en un solo documento.
+                </div>
+            </div>
+        </div>
+    `;
+    modal.style.display = 'flex';
+
+    const fill = document.getElementById('pdf-progress-bar-fill');
+    const status = document.getElementById('pdf-progress-status-text');
+
+    try {
+        // Enfoque cliente-servidor con pdf-lib (si está cargado) para progreso interactivo y robusto
+        if (window.PDFLib && window.PDFLib.PDFDocument) {
+            const { PDFDocument } = window.PDFLib;
+            const mergedPdf = await PDFDocument.create();
+            let processed = 0;
+
+            for (let i = 0; i < manzanas.length; i++) {
+                const item = manzanas[i];
+                const s = String(item.seccion || '').padStart(3, '0');
+                const m = String(item.manzana || '').padStart(3, '0');
+                const pct = Math.round(((i + 1) / manzanas.length) * 90);
+
+                if (fill) fill.style.width = `${pct}%`;
+                if (status) {
+                    status.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin" style="color: #dc2626;"></i> <span>Generando ficha ${i + 1} de ${manzanas.length}: Sección ${s} — Manzana ${m}</span>`;
+                }
+
+                try {
+                    const url = `${API_BASE}/ciudad3d/manzanas_lfi/download_pdf?seccion=${encodeURIComponent(s)}&manzana=${encodeURIComponent(m)}&token=${encodeURIComponent(token)}`;
+                    const res = await fetch(url, { headers: token ? { 'Authorization': `Bearer ${token}` } : {} });
+                    if (!res.ok) {
+                        console.warn(`No se pudo obtener PDF para Sec ${s} Mza ${m}`);
+                        continue;
+                    }
+                    const pdfArrayBuffer = await res.arrayBuffer();
+                    const singleDoc = await PDFDocument.load(pdfArrayBuffer);
+                    const copiedPages = await mergedPdf.copyPages(singleDoc, singleDoc.getPageIndices());
+                    copiedPages.forEach(p => mergedPdf.addPage(p));
+                    processed++;
+                } catch (mErr) {
+                    console.error(`Error procesando manzana ${s}-${m}:`, mErr);
+                }
+            }
+
+            if (processed === 0) {
+                throw new Error("No se pudo compilar ninguna ficha técnica para el barrio.");
+            }
+
+            if (status) {
+                status.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="color: #dc2626;"></i> <span>Finalizando y empaquetando PDF consolidado (${processed} fichas)...</span>`;
+            }
+            if (fill) fill.style.width = `98%`;
+
+            const mergedBytes = await mergedPdf.save();
+            const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+            const blobUrl = window.URL.createObjectURL(blob);
+
+            if (fill) fill.style.width = `100%`;
+            if (status) {
+                status.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 1.1rem;"></i> <span style="color: #16a34a; font-weight: 700;">¡PDF Consolidado de ${barrioName} generado con éxito!</span>`;
+            }
+
+            const safeBarrio = String(barrioName).replace(/[^a-zA-Z0-9_-]/g, '_');
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = `Fichas_LFI_Aprobadas_Sin_Dispo_${safeBarrio}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            setTimeout(() => {
+                if (modal) modal.style.display = 'none';
+            }, 1800);
+
+        } else {
+            // Fallback a endpoint de servidor si pdf-lib no estuviese presente
+            if (fill) fill.style.width = '50%';
+            if (status) status.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin" style="color: #dc2626;"></i> <span>Generando archivo en servidor... Esto puede tomar unos instantes.</span>`;
+
+            const formData = new FormData();
+            formData.append('barrio', barrioName);
+            formData.append('manzanas_json', JSON.stringify(manzanas));
+
+            const url = `${API_BASE}/ciudad3d/manzanas_lfi/download_barrio_pdf?token=${encodeURIComponent(token)}`;
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+                body: formData
+            });
+
+            if (!response.ok) {
+                let errText = 'Error en el servidor al generar el PDF.';
+                try {
+                    const errObj = await response.json();
+                    if (errObj && errObj.detail) errText = errObj.detail;
+                } catch(e) {}
+                throw new Error(errText);
+            }
+
+            const blob = await response.blob();
+            const blobUrl = window.URL.createObjectURL(blob);
+            if (fill) fill.style.width = '100%';
+            if (status) status.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 1.1rem;"></i> <span style="color: #16a34a; font-weight: 700;">¡PDF Consolidado generado con éxito!</span>`;
+
+            const safeBarrio = String(barrioName).replace(/[^a-zA-Z0-9_-]/g, '_');
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = `Fichas_LFI_Aprobadas_Sin_Dispo_${safeBarrio}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            setTimeout(() => {
+                if (modal) modal.style.display = 'none';
+            }, 1800);
+        }
+    } catch (err) {
+        if (status) {
+            status.innerHTML = `
+                <div style="color: #dc2626; text-align: center; width: 100%;">
+                    <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.3rem; margin-bottom: 6px;"></i>
+                    <div style="margin-bottom: 8px;">${err.message || 'Error compilando PDF del barrio'}</div>
+                    <button onclick="document.getElementById('pdf-download-progress-modal').style.display='none'" style="background: #334155; color: white; border: none; padding: 6px 16px; border-radius: 8px; font-family: inherit; font-size: 0.82rem; cursor: pointer;">Cerrar</button>
+                </div>
+            `;
+        }
+    }
+}
+window.downloadBarrioLFIPdfs = downloadBarrioLFIPdfs;
+
 async function renderLFIPlanFases() {
     const tbody = document.getElementById('plan-fases-table-body');
     const tfoot = document.getElementById('plan-fases-table-foot');
@@ -18569,7 +18778,8 @@ async function renderLFIPlanFases() {
         ciudad_3d: 0,
         revision: 0,
         en_curso: 0,
-        pendientes: 0
+        pendientes: 0,
+        mzas_sin_dispo: []
     }));
 
     // Estructura separada para el desglose de barrios de Resto de la Ciudad
@@ -18589,8 +18799,12 @@ async function renderLFIPlanFases() {
         if (faseObj) {
             faseObj.total++;
             if (hasDispo) faseObj.con_disposicion++;
-            if (isAprob) faseObj.aprobadas++;
-            else if (isRev) faseObj.revision++;
+            if (isAprob) {
+                faseObj.aprobadas++;
+                if (!hasDispo) {
+                    faseObj.mzas_sin_dispo.push({ seccion: row.seccion, manzana: row.manzana });
+                }
+            } else if (isRev) faseObj.revision++;
             else if (isCurso) faseObj.en_curso++;
             else faseObj.pendientes++;
         } else {
@@ -18608,7 +18822,8 @@ async function renderLFIPlanFases() {
                     ciudad_3d: 0,
                     revision: 0,
                     en_curso: 0,
-                    pendientes: 0
+                    pendientes: 0,
+                    mzas_sin_dispo: []
                 };
             }
 
@@ -18622,6 +18837,9 @@ async function renderLFIPlanFases() {
             if (isAprob) {
                 bObj.aprobadas++;
                 restoAprobGlobal++;
+                if (!hasDispo) {
+                    bObj.mzas_sin_dispo.push({ seccion: row.seccion, manzana: row.manzana });
+                }
             } else if (isRev) {
                 bObj.revision++;
                 restoRevGlobal++;
@@ -18664,6 +18882,7 @@ async function renderLFIPlanFases() {
     };
 
     let sumPlanTotal = 0, sumPlanAprob = 0, sumPlanDispo = 0, sumPlanC3D = 0, sumPlanRev = 0, sumPlanCurso = 0, sumPlanPend = 0;
+    const sumPlanMzasSinDispo = [];
     const now = new Date();
 
     const rowsHtml = statsPorFase.map(f => {
@@ -18674,6 +18893,9 @@ async function renderLFIPlanFases() {
         sumPlanRev += f.revision;
         sumPlanCurso += f.en_curso;
         sumPlanPend += f.pendientes;
+        if (f.mzas_sin_dispo && f.mzas_sin_dispo.length > 0) {
+            sumPlanMzasSinDispo.push(...f.mzas_sin_dispo);
+        }
 
         const pctAprob = f.total > 0 ? (f.aprobadas / f.total) * 100 : 0;
 
@@ -18691,56 +18913,75 @@ async function renderLFIPlanFases() {
             plazoBadge = `<span style="background: #f1f5f9; color: #475569; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 4px;"><i class="fa-solid fa-calendar-check"></i> En cronograma</span>`;
         }
 
+        const fFaltaDispo = Math.max(0, f.aprobadas - f.con_disposicion);
         return `
             <tr style="border-bottom: 1px solid #e2e8f0; font-family: 'Outfit', sans-serif; transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
-                <td style="padding: 12px 16px; text-align: center; font-weight: 800; color: #64748b;">
+                <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #64748b; border-right: 1px solid #f1f5f9;">
                     <span style="background: #f1f5f9; color: #334155; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem;">
                         #${f.fase}
                     </span>
                 </td>
-                <td style="padding: 12px 16px; font-weight: 700; color: #0f172a; font-size: 0.95rem;">
+                <td style="padding: 12px 14px; font-weight: 700; color: #0f172a; font-size: 0.95rem; border-right: 1px solid #f1f5f9;">
                     ${f.barrio}
                 </td>
-                <td style="padding: 12px 16px; text-align: center; font-weight: 600; color: #475569; font-size: 0.88rem;">
+                <td style="padding: 12px 14px; text-align: center; font-weight: 600; color: #475569; font-size: 0.88rem; border-right: 1px solid #f1f5f9;">
                     <i class="fa-regular fa-calendar" style="margin-right: 5px; color: #94a3b8;"></i>${f.fecha}
                 </td>
-                <td style="padding: 12px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 0.95rem;">
+                <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #0f172a; font-size: 0.95rem; border-right: 2px solid #cbd5e1;">
                     ${f.total.toLocaleString('es-AR')}
                 </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #dcfce7; color: #15803d; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                        ${f.aprobadas}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #ede9fe; color: #6d28d9; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                        ${f.con_disposicion}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                        ${f.ciudad_3d}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #fef3c7; color: #b45309; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                        ${f.revision}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                        ${f.en_curso}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
+                <!-- 1. En Proceso -->
+                <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
                     <span style="background: #f1f5f9; color: #64748b; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
                         ${f.pendientes}
                     </span>
                 </td>
-                <td style="padding: 12px 16px; text-align: center;">
+                <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
+                    <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                        ${f.en_curso}
+                    </span>
+                </td>
+                <td style="padding: 12px 14px; text-align: center; border-right: 2px solid #cbd5e1;">
+                    <span style="background: #fef3c7; color: #b45309; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                        ${f.revision}
+                    </span>
+                </td>
+                <!-- 2. Aprobadas & Disposición -->
+                <td style="padding: 12px 14px; text-align: center; background: #f0fdf4; border-right: 1px solid #dcfce7;">
+                    <span style="background: #dcfce7; color: #15803d; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.84rem; display: inline-block; min-width: 28px;">
+                        ${f.aprobadas}
+                    </span>
+                </td>
+                <td style="padding: 12px 14px; text-align: center; background: #faf5ff; border-right: 1px solid #f3e8ff;">
+                    <span style="background: #ede9fe; color: #6d28d9; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                        ${f.con_disposicion}
+                    </span>
+                </td>
+                <td style="padding: 10px 12px; text-align: center; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <span style="background: ${fFaltaDispo > 0 ? '#fef3c7' : '#f8fafc'}; color: ${fFaltaDispo > 0 ? '#b45309' : '#94a3b8'}; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                            ${fFaltaDispo}
+                        </span>
+                        ${fFaltaDispo > 0 ? `
+                            <button onclick="downloadBarrioLFIPdfs('${f.barrio.replace(/'/g, "\\'")}', 'fase_${f.fase}')" 
+                                class="btn-pdf-export"
+                                title="Exportar todas las ${fFaltaDispo} manzanas aprobadas sin disposición de ${f.barrio} en un único archivo PDF"
+                                style="background: #dc2626; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s; box-shadow: 0 1px 2px rgba(220,38,38,0.2);">
+                                <i class="fa-solid fa-file-pdf"></i> PDF
+                            </button>
+                        ` : ''}
+                    </div>
+                </td>
+                <td style="padding: 12px 14px; text-align: center; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
+                    <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                        ${f.ciudad_3d}
+                    </span>
+                </td>
+                <!-- Rendimiento -->
+                <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
                     ${renderStackedBar(f.total, f.aprobadas, f.revision)}
                 </td>
-                <td style="padding: 12px 16px; text-align: center;">
+                <td style="padding: 12px 14px; text-align: center;">
                     ${plazoBadge}
                 </td>
             </tr>
@@ -18751,33 +18992,50 @@ async function renderLFIPlanFases() {
 
     // Totales Consolidados del Plan (8 Fases) en el Footer de la tabla 1
     if (tfoot) {
+        const sumPlanFaltaDispo = Math.max(0, sumPlanAprob - sumPlanDispo);
         tfoot.innerHTML = `
             <tr style="border-top: 2px solid #cbd5e1; background: #f8fafc; font-family: 'Outfit', sans-serif;">
-                <td colspan="3" style="padding: 14px 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; font-size: 0.85rem;">
+                <td colspan="3" style="padding: 14px 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; font-size: 0.85rem; border-right: 1px solid #e2e8f0;">
                     Total Plan (Fases 1 a 8)
                 </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 1rem;">
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 1rem; border-right: 2px solid #cbd5e1;">
                     ${sumPlanTotal.toLocaleString('es-AR')}
                 </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #15803d; font-size: 0.95rem;">
-                    ${sumPlanAprob.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem;">
-                    ${sumPlanDispo.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem;">
-                    ${sumPlanC3D.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem;">
-                    ${sumPlanRev.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0369a1; font-size: 0.95rem;">
-                    ${sumPlanCurso.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #64748b; font-size: 0.95rem;">
+                <!-- 1. En Proceso -->
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #64748b; font-size: 0.95rem; border-right: 1px solid #e2e8f0;">
                     ${sumPlanPend.toLocaleString('es-AR')}
                 </td>
-                <td style="padding: 14px 16px; text-align: center;">
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0369a1; font-size: 0.95rem; border-right: 1px solid #e2e8f0;">
+                    ${sumPlanCurso.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; border-right: 2px solid #cbd5e1;">
+                    ${sumPlanRev.toLocaleString('es-AR')}
+                </td>
+                <!-- 2. Aprobadas & Disposición -->
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #15803d; font-size: 1rem; background: #f0fdf4; border-right: 1px solid #dcfce7;">
+                    ${sumPlanAprob.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem; background: #faf5ff; border-right: 1px solid #f3e8ff;">
+                    ${sumPlanDispo.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <span>${sumPlanFaltaDispo.toLocaleString('es-AR')}</span>
+                        ${sumPlanFaltaDispo > 0 ? `
+                            <button onclick="downloadBarrioLFIPdfs('Plan_8_Fases_Consolidado', 'plan_8_fases')" 
+                                class="btn-pdf-export"
+                                title="Exportar todas las ${sumPlanFaltaDispo} manzanas aprobadas sin disposición del Plan 8 Fases en un único archivo PDF"
+                                style="background: #b45309; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s;">
+                                <i class="fa-solid fa-file-pdf"></i> PDF
+                            </button>
+                        ` : ''}
+                    </div>
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
+                    ${sumPlanC3D.toLocaleString('es-AR')}
+                </td>
+                <!-- Rendimiento -->
+                <td style="padding: 14px 16px; text-align: center; border-right: 1px solid #e2e8f0;">
                     ${renderStackedBar(sumPlanTotal, sumPlanAprob, sumPlanRev)}
                 </td>
                 <td style="padding: 14px 16px; text-align: center; color: var(--primary); font-size: 0.8rem; font-weight: 700;">
@@ -18801,86 +19059,123 @@ async function renderLFIPlanFases() {
                 </tr>
             `;
         } else {
-            tbodyResto.innerHTML = sortedRestoBarrios.map(b => `
+            tbodyResto.innerHTML = sortedRestoBarrios.map(b => {
+                const bFaltaDispo = Math.max(0, b.aprobadas - b.con_disposicion);
+                return `
                 <tr style="border-bottom: 1px solid #e2e8f0; font-family: 'Outfit', sans-serif; transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
-                    <td style="padding: 12px 16px; font-weight: 700; color: #334155; font-size: 0.92rem;">
+                    <td style="padding: 12px 14px; font-weight: 700; color: #334155; font-size: 0.92rem; border-right: 1px solid #f1f5f9;">
                         <i class="fa-solid fa-location-dot" style="color: #94a3b8; margin-right: 6px; font-size: 0.85rem;"></i>
                         ${b.barrio}
                     </td>
-                    <td style="padding: 12px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 0.95rem;">
+                    <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #0f172a; font-size: 0.95rem; border-right: 2px solid #cbd5e1;">
                         ${b.total.toLocaleString('es-AR')}
                     </td>
-                    <td style="padding: 12px 16px; text-align: center;">
-                        <span style="background: #dcfce7; color: #15803d; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                            ${b.aprobadas}
-                        </span>
-                    </td>
-                    <td style="padding: 12px 16px; text-align: center;">
-                        <span style="background: #ede9fe; color: #6d28d9; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                            ${b.con_disposicion}
-                        </span>
-                    </td>
-                    <td style="padding: 12px 16px; text-align: center;">
-                        <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                            ${b.ciudad_3d}
-                        </span>
-                    </td>
-                    <td style="padding: 12px 16px; text-align: center;">
-                        <span style="background: #fef3c7; color: #b45309; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                            ${b.revision}
-                        </span>
-                    </td>
-                    <td style="padding: 12px 16px; text-align: center;">
-                        <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
-                            ${b.en_curso}
-                        </span>
-                    </td>
-                    <td style="padding: 12px 16px; text-align: center;">
+                    <!-- 1. En Proceso -->
+                    <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
                         <span style="background: #f1f5f9; color: #64748b; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
                             ${b.pendientes}
                         </span>
                     </td>
-                    <td style="padding: 12px 16px; text-align: center;">
+                    <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
+                        <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                            ${b.en_curso}
+                        </span>
+                    </td>
+                    <td style="padding: 12px 14px; text-align: center; border-right: 2px solid #cbd5e1;">
+                        <span style="background: #fef3c7; color: #b45309; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                            ${b.revision}
+                        </span>
+                    </td>
+                    <!-- 2. Aprobadas & Disposición -->
+                    <td style="padding: 12px 14px; text-align: center; background: #f0fdf4; border-right: 1px solid #dcfce7;">
+                        <span style="background: #dcfce7; color: #15803d; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.84rem; display: inline-block; min-width: 28px;">
+                            ${b.aprobadas}
+                        </span>
+                    </td>
+                    <td style="padding: 12px 14px; text-align: center; background: #faf5ff; border-right: 1px solid #f3e8ff;">
+                        <span style="background: #ede9fe; color: #6d28d9; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                            ${b.con_disposicion}
+                        </span>
+                    </td>
+                    <td style="padding: 10px 12px; text-align: center; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                            <span style="background: ${bFaltaDispo > 0 ? '#fef3c7' : '#f8fafc'}; color: ${bFaltaDispo > 0 ? '#b45309' : '#94a3b8'}; font-weight: 800; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                                ${bFaltaDispo}
+                            </span>
+                            ${bFaltaDispo > 0 ? `
+                                <button onclick="downloadBarrioLFIPdfs('${b.barrio.replace(/'/g, "\\'")}', 'resto_${encodeURIComponent(b.barrio)}')" 
+                                    class="btn-pdf-export"
+                                    title="Exportar todas las ${bFaltaDispo} manzanas aprobadas sin disposición de ${b.barrio} en un único archivo PDF"
+                                    style="background: #dc2626; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s; box-shadow: 0 1px 2px rgba(220,38,38,0.2);">
+                                    <i class="fa-solid fa-file-pdf"></i> PDF
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                    <td style="padding: 12px 14px; text-align: center; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
+                        <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 3px 9px; border-radius: 10px; font-size: 0.82rem; display: inline-block; min-width: 28px;">
+                            ${b.ciudad_3d}
+                        </span>
+                    </td>
+                    <!-- Rendimiento -->
+                    <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
                         ${renderStackedBar(b.total, b.aprobadas, b.revision)}
                     </td>
-                    <td style="padding: 12px 16px; text-align: center;">
+                    <td style="padding: 12px 14px; text-align: center;">
                         <span style="background: #f1f5f9; color: #64748b; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 4px;">
                             <i class="fa-solid fa-clock-rotate-left"></i> Fuera de fase
                         </span>
                     </td>
-                </tr>
-            `).join('');
+                </tr>`;
+            }).join('');
         }
     }
 
     if (tfootResto) {
+        const restoFaltaDispoGlobal = Math.max(0, restoAprobGlobal - restoDispoGlobal);
         tfootResto.innerHTML = `
             <tr style="border-top: 2px solid #cbd5e1; background: #f8fafc; font-family: 'Outfit', sans-serif;">
-                <td style="padding: 14px 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; font-size: 0.85rem;">
+                <td style="padding: 14px 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; font-size: 0.85rem; border-right: 1px solid #e2e8f0;">
                     Subtotal Resto de la Ciudad (${sortedRestoBarrios.length} barrios)
                 </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 1rem;">
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 1rem; border-right: 2px solid #cbd5e1;">
                     ${restoTotalGlobal.toLocaleString('es-AR')}
                 </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #15803d; font-size: 0.95rem;">
-                    ${restoAprobGlobal.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem;">
-                    ${restoDispoGlobal.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem;">
-                    ${restoC3DGlobal.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem;">
-                    ${restoRevGlobal.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0369a1; font-size: 0.95rem;">
-                    ${restoCursoGlobal.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #64748b; font-size: 0.95rem;">
+                <!-- 1. En Proceso -->
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #64748b; font-size: 0.95rem; border-right: 1px solid #e2e8f0;">
                     ${restoPendGlobal.toLocaleString('es-AR')}
                 </td>
-                <td style="padding: 14px 16px; text-align: center;">
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0369a1; font-size: 0.95rem; border-right: 1px solid #e2e8f0;">
+                    ${restoCursoGlobal.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; border-right: 2px solid #cbd5e1;">
+                    ${restoRevGlobal.toLocaleString('es-AR')}
+                </td>
+                <!-- 2. Aprobadas & Disposición -->
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #15803d; font-size: 1rem; background: #f0fdf4; border-right: 1px solid #dcfce7;">
+                    ${restoAprobGlobal.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem; background: #faf5ff; border-right: 1px solid #f3e8ff;">
+                    ${restoDispoGlobal.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <span>${restoFaltaDispoGlobal.toLocaleString('es-AR')}</span>
+                        ${restoFaltaDispoGlobal > 0 ? `
+                            <button onclick="downloadBarrioLFIPdfs('Resto_Ciudad_Consolidado', 'resto_total')" 
+                                class="btn-pdf-export"
+                                title="Exportar todas las ${restoFaltaDispoGlobal} manzanas aprobadas sin disposición de Resto de la Ciudad en un único archivo PDF"
+                                style="background: #b45309; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s;">
+                                <i class="fa-solid fa-file-pdf"></i> PDF
+                            </button>
+                        ` : ''}
+                    </div>
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
+                    ${restoC3DGlobal.toLocaleString('es-AR')}
+                </td>
+                <!-- Rendimiento -->
+                <td style="padding: 14px 16px; text-align: center; border-right: 1px solid #e2e8f0;">
                     ${renderStackedBar(restoTotalGlobal, restoAprobGlobal, restoRevGlobal)}
                 </td>
                 <td style="padding: 14px 16px; text-align: center; color: #64748b; font-size: 0.8rem; font-weight: 700;">
@@ -18899,6 +19194,14 @@ async function renderLFIPlanFases() {
     if (elGlobalRatio) elGlobalRatio.innerText = `(${sumPlanAprob.toLocaleString('es-AR')} / ${sumPlanTotal.toLocaleString('es-AR')})`;
     if (elRestoTotal) elRestoTotal.innerText = `${restoTotalGlobal.toLocaleString('es-AR')} mzs`;
     if (elCiudadTotal) elCiudadTotal.innerText = `${sumCiudadTotal.toLocaleString('es-AR')} mzs`;
+
+    // Cachear mapa de manzanas sin disposición para exportación PDF
+    window._lfiMzasSinDispoCache = {
+        plan_fases: sumPlanMzasSinDispo,
+        ...Object.fromEntries(statsPorFase.map(f => [`fase_${f.fase}`, f.mzas_sin_dispo])),
+        resto_total: [].concat(...Object.values(restoBarriosMap).map(b => b.mzas_sin_dispo)),
+        ...Object.fromEntries(Object.values(restoBarriosMap).map(b => [`resto_${encodeURIComponent(b.barrio)}`, b.mzas_sin_dispo]))
+    };
 }
 window.renderLFIPlanFases = renderLFIPlanFases;
 
@@ -19025,9 +19328,10 @@ async function renderLFIEquipo() {
         sumCurso += s.en_curso;
         sumTotal += s.total;
 
+        const sFaltaDispo = Math.max(0, s.aprobados - s.con_disposicion);
         return `
             <tr style="border-bottom: 1px solid #e2e8f0; font-family: 'Outfit', sans-serif; transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
-                <td style="padding: 12px 16px; font-weight: 700; color: #0f172a;">
+                <td style="padding: 12px 14px; font-weight: 700; color: #0f172a; border-right: 1px solid #f1f5f9;">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <div style="width: 32px; height: 32px; border-radius: 50%; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem;">
                             ${(s.full_name || s.username).charAt(0).toUpperCase()}
@@ -19038,65 +19342,80 @@ async function renderLFIEquipo() {
                         </div>
                     </div>
                 </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #dcfce7; color: #15803d; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
-                        ${s.aprobados}
-                    </span>
+                <td style="padding: 12px 14px; text-align: center; font-weight: 800; color: #1e293b; font-size: 0.95rem; border-right: 2px solid #cbd5e1;">
+                    ${s.total}
                 </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #ede9fe; color: #6d28d9; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
-                        ${s.con_disposicion}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
-                        ${s.ciudad_3d}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
-                    <span style="background: #fef3c7; color: #b45309; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
-                        ${s.revision}
-                    </span>
-                </td>
-                <td style="padding: 12px 16px; text-align: center;">
+                <!-- 1. En Proceso -->
+                <td style="padding: 12px 14px; text-align: center; border-right: 1px solid #f1f5f9;">
                     <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
                         ${s.en_curso}
                     </span>
                 </td>
-                <td style="padding: 12px 16px; text-align: center; font-weight: 800; color: #1e293b; font-size: 0.95rem;">
-                    ${s.total}
+                <td style="padding: 12px 14px; text-align: center; border-right: 2px solid #cbd5e1;">
+                    <span style="background: #fef3c7; color: #b45309; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
+                        ${s.revision}
+                    </span>
                 </td>
-                <td style="padding: 12px 16px; text-align: center;">
+                <!-- 2. Aprobadas & Disposición -->
+                <td style="padding: 12px 14px; text-align: center; background: #f0fdf4; border-right: 1px solid #dcfce7;">
+                    <span style="background: #dcfce7; color: #15803d; font-weight: 800; padding: 4px 10px; border-radius: 12px; font-size: 0.84rem; display: inline-block; min-width: 30px;">
+                        ${s.aprobados}
+                    </span>
+                </td>
+                <td style="padding: 12px 14px; text-align: center; background: #faf5ff; border-right: 1px solid #f3e8ff;">
+                    <span style="background: #ede9fe; color: #6d28d9; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
+                        ${s.con_disposicion}
+                    </span>
+                </td>
+                <td style="padding: 12px 14px; text-align: center; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    <span style="background: ${sFaltaDispo > 0 ? '#fef3c7' : '#f8fafc'}; color: ${sFaltaDispo > 0 ? '#b45309' : '#94a3b8'}; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
+                        ${sFaltaDispo}
+                    </span>
+                </td>
+                <td style="padding: 12px 14px; text-align: center; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
+                    <span style="background: #cffafe; color: #0891b2; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; display: inline-block; min-width: 30px;">
+                        ${s.ciudad_3d}
+                    </span>
+                </td>
+                <!-- Rendimiento -->
+                <td style="padding: 12px 14px; text-align: center;">
                     ${renderStackedBarEquipo(s.total, s.aprobados, s.revision)}
                 </td>
             </tr>
         `;
     }).join('');
 
+    const sumFaltaDispo = Math.max(0, sumAprob - sumDispo);
     if (tfoot) {
         tfoot.innerHTML = `
             <tr style="border-top: 2px solid #cbd5e1; background: #f8fafc; font-family: 'Outfit', sans-serif;">
-                <td style="padding: 14px 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; font-size: 0.85rem;">
+                <td style="padding: 14px 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; font-size: 0.85rem; border-right: 1px solid #e2e8f0;">
                     Totales del Equipo
                 </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #15803d; font-size: 0.95rem;">
-                    ${sumAprob.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem;">
-                    ${sumDispo.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem;">
-                    ${sumC3D.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem;">
-                    ${sumRev.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0369a1; font-size: 0.95rem;">
-                    ${sumCurso.toLocaleString('es-AR')}
-                </td>
-                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 1rem;">
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0f172a; font-size: 1rem; border-right: 2px solid #cbd5e1;">
                     ${sumTotal.toLocaleString('es-AR')}
                 </td>
+                <!-- 1. En Proceso -->
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0369a1; font-size: 0.95rem; border-right: 1px solid #e2e8f0;">
+                    ${sumCurso.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; border-right: 2px solid #cbd5e1;">
+                    ${sumRev.toLocaleString('es-AR')}
+                </td>
+                <!-- 2. Aprobadas & Disposición -->
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #15803d; font-size: 1rem; background: #f0fdf4; border-right: 1px solid #dcfce7;">
+                    ${sumAprob.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #6d28d9; font-size: 0.95rem; background: #faf5ff; border-right: 1px solid #f3e8ff;">
+                    ${sumDispo.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #b45309; font-size: 0.95rem; background: #fffbeb; border-right: 1px solid #fef3c7;">
+                    ${sumFaltaDispo.toLocaleString('es-AR')}
+                </td>
+                <td style="padding: 14px 16px; text-align: center; font-weight: 800; color: #0891b2; font-size: 0.95rem; background: #f0fdfa; border-right: 2px solid #cbd5e1;">
+                    ${sumC3D.toLocaleString('es-AR')}
+                </td>
+                <!-- Rendimiento -->
                 <td style="padding: 14px 16px; text-align: center;">
                     ${renderStackedBarEquipo(sumTotal, sumAprob, sumRev)}
                 </td>

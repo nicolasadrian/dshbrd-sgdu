@@ -135,9 +135,11 @@
         </div>
         <div style="padding-top: 8px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; font-size: 0.78rem;">
             <span style="color: #6d28d9; font-weight: 700;">
-                <i class="fa-solid fa-stamp" style="font-size: 0.65rem;"></i> Acto Administrativo
+                <i class="fa-solid fa-stamp" style="font-size: 0.65rem;"></i> Con: <span id="kpi-lfi-si-disposicion">0</span>
             </span>
-            <span style="color: #64748b; font-weight: 700;">Cargadas</span>
+            <span style="color: #b45309; font-weight: 700;" title="Aprobadas pendientes de número de disposición">
+                <i class="fa-solid fa-hourglass-half" style="font-size: 0.65rem;"></i> Falta: <span id="kpi-lfi-falta-disposicion">0</span>
+            </span>
         </div>
     </div>
 
@@ -224,31 +226,51 @@
         <div style="overflow-x: auto;">
             <table class="premium-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
                 <thead>
-                    <tr style="border-bottom: 2px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 700; font-family: 'Outfit', sans-serif;">
-                        <th style="padding: 14px 16px; width: 60px; text-align: center;">Fase</th>
-                        <th style="padding: 14px 16px;">Barrio</th>
-                        <th style="padding: 14px 16px; text-align: center;">Fecha Estimada Cierre</th>
-                        <th style="padding: 14px 16px; text-align: center;">Total Manzanas</th>
-                        <th style="padding: 14px 16px; text-align: center;">Aprobadas</th>
-                        <th style="padding: 14px 16px; text-align: center;">Con Disposición</th>
-                        <th style="padding: 14px 16px; text-align: center;">Ciudad 3D</th>
-                        <th style="padding: 14px 16px; text-align: center;">Para Revisión</th>
-                        <th style="padding: 14px 16px; text-align: center;">En Curso</th>
-                        <th style="padding: 14px 16px; text-align: center;">Pendientes</th>
-                        <th style="padding: 14px 16px; text-align: center; min-width: 200px;">
+                    <!-- Fila 1 de encabezados: Categorización del Ciclo de Vida -->
+                    <tr style="background: #f1f5f9; color: #475569; font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #cbd5e1;">
+                        <th colspan="4" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: left; color: #334155;">
+                            <i class="fa-solid fa-list-check" style="margin-right: 5px; color: var(--primary);"></i> Identificación del Plan
+                        </th>
+                        <th colspan="3" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: center; background: #f8fafc; color: #0284c7;">
+                            <i class="fa-solid fa-arrows-spin" style="margin-right: 5px;"></i> 1. En Proceso de Trazado
+                        </th>
+                        <th colspan="4" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: center; background: #f0fdf4; color: #15803d;">
+                            <i class="fa-solid fa-circle-check" style="margin-right: 5px;"></i> 2. Aprobadas & Disposición
+                        </th>
+                        <th colspan="2" style="padding: 8px 12px; text-align: center; color: #64748b;">
+                            <i class="fa-solid fa-chart-pie" style="margin-right: 5px;"></i> Rendimiento
+                        </th>
+                    </tr>
+                    <!-- Fila 2 de encabezados: Columnas Detalladas -->
+                    <tr style="border-bottom: 2px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">
+                        <th style="padding: 10px 14px; width: 55px; text-align: center; border-right: 1px solid #e2e8f0;">Fase</th>
+                        <th style="padding: 10px 14px; border-right: 1px solid #e2e8f0;">Barrio</th>
+                        <th style="padding: 10px 14px; text-align: center; border-right: 1px solid #e2e8f0;">Fecha Cierre</th>
+                        <th style="padding: 10px 14px; text-align: center; border-right: 2px solid #cbd5e1;">Total Mzas</th>
+                        <!-- 1. En Proceso -->
+                        <th style="padding: 10px 14px; text-align: center; border-right: 1px solid #e2e8f0;" title="Aún no se comenzaron a trabajar">Pendientes</th>
+                        <th style="padding: 10px 14px; text-align: center; border-right: 1px solid #e2e8f0;" title="Tomadas por un analista y en trabajo">En Curso</th>
+                        <th style="padding: 10px 14px; text-align: center; border-right: 2px solid #cbd5e1;" title="Entregadas por el analista y listas para visación">Para Revisión</th>
+                        <!-- 2. Aprobadas & Disposición -->
+                        <th style="padding: 10px 14px; text-align: center; background: #f0fdf4; color: #15803d; border-right: 1px solid #bbf7d0;" title="Superaron exitosamente la revisión técnica">Total Aprobadas</th>
+                        <th style="padding: 10px 14px; text-align: center; background: #faf5ff; color: #6d28d9; border-right: 1px solid #e9d5ff;" title="Manzanas aprobadas que ya cuentan con número de Disposición asignado">Con Dispo</th>
+                        <th style="padding: 10px 14px; text-align: center; background: #fffbeb; color: #b45309; border-right: 1px solid #fef3c7;" title="Manzanas aprobadas que tienen pendiente la asignación de Disposición">Falta Dispo</th>
+                        <th style="padding: 10px 14px; text-align: center; background: #f0fdfa; color: #0891b2; border-right: 2px solid #cbd5e1;" title="Subidas a la plataforma Ciudad 3D (Próximamente)">Ciudad 3D <small style="font-size: 0.68rem; opacity: 0.8;">(próx)</small></th>
+                        <!-- Rendimiento -->
+                        <th style="padding: 10px 14px; text-align: center; min-width: 170px; border-right: 1px solid #e2e8f0;">
                             <div>% Avance</div>
-                            <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; margin-top: 2px; display: flex; gap: 8px; justify-content: center;">
-                                <span style="color: #16a34a;"><i class="fa-solid fa-square" style="font-size: 0.65rem;"></i> Aprobadas</span>
-                                <span style="color: #d97706;"><i class="fa-solid fa-square" style="font-size: 0.65rem;"></i> Revisión</span>
+                            <div style="font-size: 0.68rem; font-weight: 600; color: #64748b; margin-top: 2px; display: flex; gap: 8px; justify-content: center;">
+                                <span style="color: #16a34a;"><i class="fa-solid fa-square" style="font-size: 0.6rem;"></i> Aprob.</span>
+                                <span style="color: #d97706;"><i class="fa-solid fa-square" style="font-size: 0.6rem;"></i> Rev.</span>
                             </div>
                         </th>
-                        <th style="padding: 14px 16px; text-align: center;">Estado Plazo</th>
+                        <th style="padding: 10px 14px; text-align: center;">Estado Plazo</th>
                     </tr>
                 </thead>
                 <tbody id="plan-fases-table-body" style="color: #334155;">
                     <!-- Poblado dinámicamente vía renderLFIPlanFases() -->
                     <tr>
-                        <td colspan="12" style="text-align: center; padding: 2rem; color: #64748b;">
+                        <td colspan="13" style="text-align: center; padding: 2rem; color: #64748b;">
                             <i class="fa-solid fa-spinner fa-spin" style="margin-right: 8px;"></i> Calculando avance por fases...
                         </td>
                     </tr>
@@ -294,23 +316,43 @@
         <div style="overflow-x: auto;">
             <table class="premium-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
                 <thead>
-                    <tr style="border-bottom: 2px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 700; font-family: 'Outfit', sans-serif;">
-                        <th style="padding: 14px 16px;">Barrio / Zona</th>
-                        <th style="padding: 14px 16px; text-align: center;">Total Manzanas</th>
-                        <th style="padding: 14px 16px; text-align: center;">Aprobadas</th>
-                        <th style="padding: 14px 16px; text-align: center;">Con Disposición</th>
-                        <th style="padding: 14px 16px; text-align: center;">Ciudad 3D</th>
-                        <th style="padding: 14px 16px; text-align: center;">Para Revisión</th>
-                        <th style="padding: 14px 16px; text-align: center;">En Curso</th>
-                        <th style="padding: 14px 16px; text-align: center;">Pendientes</th>
-                        <th style="padding: 14px 16px; text-align: center; min-width: 200px;">
+                    <!-- Fila 1 de encabezados: Categorización del Ciclo de Vida -->
+                    <tr style="background: #f1f5f9; color: #475569; font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #cbd5e1;">
+                        <th colspan="2" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: left; color: #334155;">
+                            <i class="fa-solid fa-list-check" style="margin-right: 5px; color: var(--primary);"></i> Identificación
+                        </th>
+                        <th colspan="3" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: center; background: #f8fafc; color: #0284c7;">
+                            <i class="fa-solid fa-arrows-spin" style="margin-right: 5px;"></i> 1. En Proceso de Trazado
+                        </th>
+                        <th colspan="4" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: center; background: #f0fdf4; color: #15803d;">
+                            <i class="fa-solid fa-circle-check" style="margin-right: 5px;"></i> 2. Aprobadas & Disposición
+                        </th>
+                        <th colspan="2" style="padding: 8px 12px; text-align: center; color: #64748b;">
+                            <i class="fa-solid fa-chart-pie" style="margin-right: 5px;"></i> Rendimiento
+                        </th>
+                    </tr>
+                    <!-- Fila 2 de encabezados: Columnas Detalladas -->
+                    <tr style="border-bottom: 2px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">
+                        <th style="padding: 10px 14px; border-right: 1px solid #e2e8f0;">Barrio / Zona</th>
+                        <th style="padding: 10px 14px; text-align: center; border-right: 2px solid #cbd5e1;">Total Mzas</th>
+                        <!-- 1. En Proceso -->
+                        <th style="padding: 10px 14px; text-align: center; border-right: 1px solid #e2e8f0;" title="Aún no se comenzaron a trabajar">Pendientes</th>
+                        <th style="padding: 10px 14px; text-align: center; border-right: 1px solid #e2e8f0;" title="Tomadas por un analista y en trabajo">En Curso</th>
+                        <th style="padding: 10px 14px; text-align: center; border-right: 2px solid #cbd5e1;" title="Entregadas por el analista y listas para visación">Para Revisión</th>
+                        <!-- 2. Aprobadas & Disposición -->
+                        <th style="padding: 10px 14px; text-align: center; background: #f0fdf4; color: #15803d; border-right: 1px solid #bbf7d0;" title="Superaron exitosamente la revisión técnica">Total Aprobadas</th>
+                        <th style="padding: 10px 14px; text-align: center; background: #faf5ff; color: #6d28d9; border-right: 1px solid #e9d5ff;" title="Manzanas aprobadas que ya cuentan con número de Disposición asignado">Con Dispo</th>
+                        <th style="padding: 10px 14px; text-align: center; background: #fffbeb; color: #b45309; border-right: 1px solid #fef3c7;" title="Manzanas aprobadas que tienen pendiente la asignación de Disposición">Falta Dispo</th>
+                        <th style="padding: 10px 14px; text-align: center; background: #f0fdfa; color: #0891b2; border-right: 2px solid #cbd5e1;" title="Subidas a la plataforma Ciudad 3D (Próximamente)">Ciudad 3D <small style="font-size: 0.68rem; opacity: 0.8;">(próx)</small></th>
+                        <!-- Rendimiento -->
+                        <th style="padding: 10px 14px; text-align: center; min-width: 170px; border-right: 1px solid #e2e8f0;">
                             <div>% Avance</div>
-                            <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; margin-top: 2px; display: flex; gap: 8px; justify-content: center;">
-                                <span style="color: #16a34a;"><i class="fa-solid fa-square" style="font-size: 0.65rem;"></i> Aprobadas</span>
-                                <span style="color: #d97706;"><i class="fa-solid fa-square" style="font-size: 0.65rem;"></i> Revisión</span>
+                            <div style="font-size: 0.68rem; font-weight: 600; color: #64748b; margin-top: 2px; display: flex; gap: 8px; justify-content: center;">
+                                <span style="color: #16a34a;"><i class="fa-solid fa-square" style="font-size: 0.6rem;"></i> Aprob.</span>
+                                <span style="color: #d97706;"><i class="fa-solid fa-square" style="font-size: 0.6rem;"></i> Rev.</span>
                             </div>
                         </th>
-                        <th style="padding: 14px 16px; text-align: center;">Estado Plazo</th>
+                        <th style="padding: 10px 14px; text-align: center;">Estado Plazo</th>
                     </tr>
                 </thead>
                 <tbody id="resto-ciudad-table-body" style="color: #334155;">
@@ -350,19 +392,39 @@
     <div style="overflow-x: auto;">
         <table class="premium-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
             <thead>
-                <tr style="border-bottom: 2px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 700; font-family: 'Outfit', sans-serif;">
-                    <th style="padding: 14px 16px;">Analista / Trazador</th>
-                    <th style="padding: 14px 16px; text-align: center;">Aprobadas / Subir C3D</th>
-                    <th style="padding: 14px 16px; text-align: center;">Con Disposición</th>
-                    <th style="padding: 14px 16px; text-align: center;">Ciudad 3D</th>
-                    <th style="padding: 14px 16px; text-align: center;">Para Revisión</th>
-                    <th style="padding: 14px 16px; text-align: center;">En Curso</th>
-                    <th style="padding: 14px 16px; text-align: center;">Total Asignado</th>
-                    <th style="padding: 14px 16px; text-align: center; min-width: 200px;">
-                        <div>% Avance / Completado</div>
-                        <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; margin-top: 2px; display: flex; gap: 8px; justify-content: center;">
-                            <span style="color: #16a34a;"><i class="fa-solid fa-square" style="font-size: 0.65rem;"></i> Aprobadas</span>
-                            <span style="color: #d97706;"><i class="fa-solid fa-square" style="font-size: 0.65rem;"></i> Revisión</span>
+                <!-- Fila 1 de encabezados: Categorización del Ciclo de Vida -->
+                <tr style="background: #f1f5f9; color: #475569; font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #cbd5e1;">
+                    <th colspan="2" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: left; color: #334155;">
+                        <i class="fa-solid fa-user-tie" style="margin-right: 5px; color: var(--primary);"></i> Analista
+                    </th>
+                    <th colspan="2" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: center; background: #f8fafc; color: #0284c7;">
+                        <i class="fa-solid fa-arrows-spin" style="margin-right: 5px;"></i> 1. En Proceso
+                    </th>
+                    <th colspan="4" style="padding: 8px 12px; border-right: 2px solid #cbd5e1; text-align: center; background: #f0fdf4; color: #15803d;">
+                        <i class="fa-solid fa-circle-check" style="margin-right: 5px;"></i> 2. Aprobadas & Disposición
+                    </th>
+                    <th style="padding: 8px 12px; text-align: center; color: #64748b;">
+                        <i class="fa-solid fa-chart-pie" style="margin-right: 5px;"></i> Rendimiento
+                    </th>
+                </tr>
+                <!-- Fila 2 de encabezados: Columnas Detalladas -->
+                <tr style="border-bottom: 2px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">
+                    <th style="padding: 10px 14px; border-right: 1px solid #e2e8f0;">Analista / Trazador</th>
+                    <th style="padding: 10px 14px; text-align: center; border-right: 2px solid #cbd5e1;">Total Asignado</th>
+                    <!-- 1. En Proceso -->
+                    <th style="padding: 10px 14px; text-align: center; border-right: 1px solid #e2e8f0;" title="Manzanas tomadas y actualmente en dibujo">En Curso</th>
+                    <th style="padding: 10px 14px; text-align: center; border-right: 2px solid #cbd5e1;" title="Entregadas para visación técnica">Para Revisión</th>
+                    <!-- 2. Aprobadas & Disposición -->
+                    <th style="padding: 10px 14px; text-align: center; background: #f0fdf4; color: #15803d; border-right: 1px solid #bbf7d0;" title="Aprobadas técnicamente">Total Aprobadas</th>
+                    <th style="padding: 10px 14px; text-align: center; background: #faf5ff; color: #6d28d9; border-right: 1px solid #e9d5ff;" title="Aprobadas con Disposición asignada">Con Dispo</th>
+                    <th style="padding: 10px 14px; text-align: center; background: #fffbeb; color: #b45309; border-right: 1px solid #fef3c7;" title="Aprobadas sin número de Disposición aún">Falta Dispo</th>
+                    <th style="padding: 10px 14px; text-align: center; background: #f0fdfa; color: #0891b2; border-right: 2px solid #cbd5e1;" title="Subidas a Ciudad 3D">Ciudad 3D <small style="font-size: 0.68rem; opacity: 0.8;">(próx)</small></th>
+                    <!-- Rendimiento -->
+                    <th style="padding: 10px 14px; text-align: center; min-width: 170px;">
+                        <div>% Avance</div>
+                        <div style="font-size: 0.68rem; font-weight: 600; color: #64748b; margin-top: 2px; display: flex; gap: 8px; justify-content: center;">
+                            <span style="color: #16a34a;"><i class="fa-solid fa-square" style="font-size: 0.6rem;"></i> Aprob.</span>
+                            <span style="color: #d97706;"><i class="fa-solid fa-square" style="font-size: 0.6rem;"></i> Rev.</span>
                         </div>
                     </th>
                 </tr>
@@ -370,7 +432,7 @@
             <tbody id="c3d-lfi-equipo-table-body" style="color: #334155;">
                 <!-- Dinámico via renderLFIEquipo() -->
                 <tr>
-                    <td colspan="8" style="text-align: center; padding: 2rem; color: #64748b;">
+                    <td colspan="9" style="text-align: center; padding: 2rem; color: #64748b;">
                         <i class="fa-solid fa-spinner fa-spin" style="margin-right: 8px;"></i> Cargando métricas por analista...
                     </td>
                 </tr>

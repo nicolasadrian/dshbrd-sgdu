@@ -3664,19 +3664,7 @@ def download_trazado_lfi_file(
             
         return FileResponse(file_path, filename=row[0])
 
-@router.get("/api/ciudad3d/manzanas_lfi/download_pdf")
-def download_lfi_pdf(
-    seccion: str,
-    manzana: str,
-    token: Optional[str] = Query(None),
-    current_user: User = Depends(get_current_user_from_param_or_header)
-):
-    if not current_user.permissions.get("ciudad_3d"):
-        raise HTTPException(status_code=403, detail="No tiene permisos para acceder a esta sección")
-        
-    s_clean = seccion.strip()
-    m_clean = manzana.strip()
-    
+def _generate_single_lfi_pdf_bytes(s_clean: str, m_clean: str) -> bytes:
     barrio = "CABA"
     comuna = ""
     disposicion = ""
@@ -3702,7 +3690,7 @@ def download_lfi_pdf(
                 if os.path.exists(cand_path):
                     file_path = cand_path
                 
-    # Si no hay archivo borrador/final subido para la manzana, generamos on-demand el DXF base con todas las capas (incluyendo restricciones)
+    # Si no hay archivo borrador/final subido para la manzana, generamos on-demand el DXF base con todas las capas
     temp_generated_dxf = None
     if not file_path:
         try:
@@ -3743,10 +3731,81 @@ def download_lfi_pdf(
                 os.remove(temp_generated_dxf)
             except Exception:
                 pass
+                
+    return pdf_bytes
+
+@router.get("/api/ciudad3d/manzanas_lfi/download_pdf")
+def download_lfi_pdf(
+    seccion: str,
+    manzana: str,
+    token: Optional[str] = Query(None),
+    current_user: User = Depends(get_current_user_from_param_or_header)
+):
+    if not current_user.permissions.get("ciudad_3d"):
+        raise HTTPException(status_code=403, detail="No tiene permisos para acceder a esta sección")
+        
+    s_clean = seccion.strip()
+    m_clean = manzana.strip()
+    pdf_bytes = _generate_single_lfi_pdf_bytes(s_clean, m_clean)
     
     filename = f"Ficha_A3_LFI_{s_clean}_{m_clean}.pdf"
     return Response(
         content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename={filename}"}
+    )
+
+@router.post("/api/ciudad3d/manzanas_lfi/download_barrio_pdf")
+def download_barrio_lfi_pdf(
+    barrio: str = Form(...),
+    manzanas_json: str = Form(...),
+    token: Optional[str] = Query(None),
+    current_user: User = Depends(get_current_user_from_param_or_header)
+):
+    if not current_user.permissions.get("ciudad_3d"):
+        raise HTTPException(status_code=403, detail="No tiene permisos para acceder a esta sección")
+
+    import json
+    import io
+    from pypdf import PdfWriter, PdfReader
+
+    try:
+        manzanas_list = json.loads(manzanas_json)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Formato JSON de manzanas inválido")
+
+    if not manzanas_list or not isinstance(manzanas_list, list):
+        raise HTTPException(status_code=400, detail="No se proporcionaron manzanas para generar el PDF")
+
+    writer = PdfWriter()
+    processed_count = 0
+
+    for item in manzanas_list:
+        sec = str(item.get("seccion", "")).strip()
+        mza = str(item.get("manzana", "")).strip()
+        if not sec or not mza:
+            continue
+        try:
+            single_bytes = _generate_single_lfi_pdf_bytes(sec, mza)
+            reader = PdfReader(io.BytesIO(single_bytes))
+            for page in reader.pages:
+                writer.add_page(page)
+            processed_count += 1
+        except Exception as e_mza:
+            logger.error(f"Error procesando manzana {sec}-{mza} para PDF consolidado de barrio: {e_mza}")
+
+    if processed_count == 0:
+        raise HTTPException(status_code=500, detail="No se pudo compilar ninguna ficha técnica para el barrio especificado")
+
+    out_stream = io.BytesIO()
+    writer.write(out_stream)
+    merged_bytes = out_stream.getvalue()
+
+    safe_barrio = "".join(c for c in barrio if c.isalnum() or c in (' ', '_', '-')).strip().replace(' ', '_')
+    filename = f"Fichas_LFI_Aprobadas_Sin_Dispo_{safe_barrio}.pdf"
+
+    return Response(
+        content=merged_bytes,
         media_type="application/pdf",
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )
