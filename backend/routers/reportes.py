@@ -3698,18 +3698,26 @@ async def get_tramite_detalle_periodo(
             }
 
             if metrica in ['STOCK_PROPIO', 'STOCK_SUBS', 'STOCK_TOTAL'] and not is_current_month:
+                interv_egr_join = ""
+                if gerencia_clean == 'contable':
+                    interv_egr_table = "mv_contable_intervenciones_egresadas"
+                else:
+                    interv_egr_table = f"mv_{gerencia_clean}_interv_egresos_eventos"
+
                 if metrica == 'STOCK_PROPIO':
                     sql = f"""
                         WITH cfg AS (
-                            SELECT analistas_oficiales 
+                            SELECT cfg_gestion_metas.analistas_oficiales,
+                                   cfg_gestion_metas.buzones_ingreso
                             FROM cfg_gestion_metas 
-                            WHERE gerencia = :g AND trata_reporte = 'INTERVENCIONES'
+                            WHERE cfg_gestion_metas.gerencia = :g AND cfg_gestion_metas.trata_reporte = 'INTERVENCIONES'
                         ),
                         destinatario_por_corte AS (
                             SELECT DISTINCT ON (u.id_expediente) 
                                 u.id_expediente,
                                 u.expediente,
                                 u.trata,
+                                u.es_trata_propia,
                                 u.descripcion_trata,
                                 u.descripcion,
                                 u.caratula,
@@ -3718,21 +3726,21 @@ async def get_tramite_detalle_periodo(
                                 p.destinatario AS analista,
                                 p.fecha AS fecha_recepcion_analista
                             FROM mv_{gerencia_clean}_universo u
-                            JOIN mvw_ee_pases_secgdu p ON p.id_expediente = u.id_expediente AND CAST(p.fecha AS date) <= CAST(:cut_off_date AS date)
+                            JOIN mvw_ee_pases_secgdu p ON p.id_expediente = u.id_expediente AND p.fecha::date <= CAST(:cut_off_date AS date)
                             ORDER BY u.id_expediente, p.fecha DESC
                         ),
                         subsanacion_abierta AS (
                             SELECT DISTINCT ON (d.id_expediente) d.id_expediente, true AS tiene_subsanacion
                             FROM destinatario_por_corte d
                             JOIN mvw_ee_actividades_secgdu a ON a.id_expediente = d.id_expediente 
-                                                           AND a.usuario_alta = d.analista 
                                                            AND a.nombre_tipo_actividad = 'SOLICITUD_SUBSANACION_TAD'::text 
-                                                           AND CAST(a.fecha_alta AS date) <= CAST(:cut_off_date AS date) 
-                                                           AND (a.fecha_cierre IS NULL OR CAST(a.fecha_cierre AS date) > CAST(:cut_off_date AS date))
+                                                           AND a.estado = 'PENDIENTE'::text
+                                                           AND a.fecha_alta::date <= CAST(:cut_off_date AS date) 
+                                                           AND (a.fecha_cierre IS NULL OR a.fecha_cierre::date > CAST(:cut_off_date AS date))
                             ORDER BY d.id_expediente, a.fecha_alta DESC
                         )
                         SELECT 
-                            CASE WHEN d.trata = ANY(:tratas_oficiales) THEN 'OFICIAL' ELSE 'INTERVENCION' END AS "TIPO TRAMITE",
+                            CASE WHEN d.es_trata_propia THEN 'OFICIAL' ELSE 'INTERVENCION' END AS "TIPO TRAMITE",
                             d.expediente AS "EXPEDIENTE",
                             d.trata AS "TRAMITE",
                             to_char(d.fecha_primer_ingreso_gerencia, 'YYYY-MM-DD HH24:MI:SS') AS "FECHA INGRESO",
@@ -3745,8 +3753,16 @@ async def get_tramite_detalle_periodo(
                         FROM destinatario_por_corte d
                         CROSS JOIN cfg
                         LEFT JOIN subsanacion_abierta s ON s.id_expediente = d.id_expediente
-                        WHERE d.analista = ANY(cfg.analistas_oficiales)
+                        WHERE ((d.analista = ANY(cfg.analistas_oficiales)) OR (d.analista = ANY(cfg.buzones_ingreso)))
                           AND COALESCE(s.tiene_subsanacion, false) = false
+                          AND NOT EXISTS (
+                              SELECT 1 FROM mv_{gerencia_clean}_gedos_egreso ge
+                              WHERE ge.id_expediente = d.id_expediente AND ge.fecha_egreso::date <= CAST(:cut_off_date AS date)
+                          )
+                          AND NOT EXISTS (
+                              SELECT 1 FROM mv_{gerencia_clean}_egresos_no_efectivos ne
+                              WHERE ne.id_expediente = d.id_expediente AND ne.fecha_ultimo_movimiento::date <= CAST(:cut_off_date AS date)
+                          )
                           AND (:trata = 'ALL' 
                                OR :trata = 'INTERVENCIONES' AND d.trata NOT IN (SELECT unnest(tratas_incluidas) FROM cfg_gestion_metas WHERE gerencia = :g)
                                OR :trata != 'INTERVENCIONES' AND d.trata = :trata)
@@ -3755,15 +3771,17 @@ async def get_tramite_detalle_periodo(
                 elif metrica == 'STOCK_SUBS':
                     sql = f"""
                         WITH cfg AS (
-                            SELECT analistas_oficiales 
+                            SELECT cfg_gestion_metas.analistas_oficiales,
+                                   cfg_gestion_metas.buzones_ingreso
                             FROM cfg_gestion_metas 
-                            WHERE gerencia = :g AND trata_reporte = 'INTERVENCIONES'
+                            WHERE cfg_gestion_metas.gerencia = :g AND cfg_gestion_metas.trata_reporte = 'INTERVENCIONES'
                         ),
                         destinatario_por_corte AS (
                             SELECT DISTINCT ON (u.id_expediente) 
                                 u.id_expediente,
                                 u.expediente,
                                 u.trata,
+                                u.es_trata_propia,
                                 u.descripcion_trata,
                                 u.descripcion,
                                 u.caratula,
@@ -3772,21 +3790,21 @@ async def get_tramite_detalle_periodo(
                                 p.destinatario AS analista,
                                 p.fecha AS fecha_recepcion_analista
                             FROM mv_{gerencia_clean}_universo u
-                            JOIN mvw_ee_pases_secgdu p ON p.id_expediente = u.id_expediente AND CAST(p.fecha AS date) <= CAST(:cut_off_date AS date)
+                            JOIN mvw_ee_pases_secgdu p ON p.id_expediente = u.id_expediente AND p.fecha::date <= CAST(:cut_off_date AS date)
                             ORDER BY u.id_expediente, p.fecha DESC
                         ),
                         subsanacion_abierta AS (
                             SELECT DISTINCT ON (d.id_expediente) d.id_expediente, true AS tiene_subsanacion
                             FROM destinatario_por_corte d
                             JOIN mvw_ee_actividades_secgdu a ON a.id_expediente = d.id_expediente 
-                                                           AND a.usuario_alta = d.analista 
                                                            AND a.nombre_tipo_actividad = 'SOLICITUD_SUBSANACION_TAD'::text 
-                                                           AND CAST(a.fecha_alta AS date) <= CAST(:cut_off_date AS date) 
-                                                           AND (a.fecha_cierre IS NULL OR CAST(a.fecha_cierre AS date) > CAST(:cut_off_date AS date))
+                                                           AND a.estado = 'PENDIENTE'::text
+                                                           AND a.fecha_alta::date <= CAST(:cut_off_date AS date) 
+                                                           AND (a.fecha_cierre IS NULL OR a.fecha_cierre::date > CAST(:cut_off_date AS date))
                             ORDER BY d.id_expediente, a.fecha_alta DESC
                         )
                         SELECT 
-                            CASE WHEN d.trata = ANY(:tratas_oficiales) THEN 'OFICIAL' ELSE 'INTERVENCION' END AS "TIPO TRAMITE",
+                            CASE WHEN d.es_trata_propia THEN 'OFICIAL' ELSE 'INTERVENCION' END AS "TIPO TRAMITE",
                             d.expediente AS "EXPEDIENTE",
                             d.trata AS "TRAMITE",
                             to_char(d.fecha_primer_ingreso_gerencia, 'YYYY-MM-DD HH24:MI:SS') AS "FECHA INGRESO",
@@ -3799,7 +3817,15 @@ async def get_tramite_detalle_periodo(
                         FROM destinatario_por_corte d
                         CROSS JOIN cfg
                         JOIN subsanacion_abierta s ON s.id_expediente = d.id_expediente
-                        WHERE d.analista = ANY(cfg.analistas_oficiales)
+                        WHERE ((d.analista = ANY(cfg.analistas_oficiales)) OR (d.analista = ANY(cfg.buzones_ingreso)))
+                          AND NOT EXISTS (
+                              SELECT 1 FROM mv_{gerencia_clean}_gedos_egreso ge
+                              WHERE ge.id_expediente = d.id_expediente AND ge.fecha_egreso::date <= CAST(:cut_off_date AS date)
+                          )
+                          AND NOT EXISTS (
+                              SELECT 1 FROM mv_{gerencia_clean}_egresos_no_efectivos ne
+                              WHERE ne.id_expediente = d.id_expediente AND ne.fecha_ultimo_movimiento::date <= CAST(:cut_off_date AS date)
+                          )
                           AND (:trata = 'ALL' 
                                OR :trata = 'INTERVENCIONES' AND d.trata NOT IN (SELECT unnest(tratas_incluidas) FROM cfg_gestion_metas WHERE gerencia = :g)
                                OR :trata != 'INTERVENCIONES' AND d.trata = :trata)
@@ -3808,15 +3834,17 @@ async def get_tramite_detalle_periodo(
                 elif metrica == 'STOCK_TOTAL':
                     sql = f"""
                         WITH cfg AS (
-                            SELECT analistas_oficiales 
+                            SELECT cfg_gestion_metas.analistas_oficiales,
+                                   cfg_gestion_metas.buzones_ingreso
                             FROM cfg_gestion_metas 
-                            WHERE gerencia = :g AND trata_reporte = 'INTERVENCIONES'
+                            WHERE cfg_gestion_metas.gerencia = :g AND cfg_gestion_metas.trata_reporte = 'INTERVENCIONES'
                         ),
                         destinatario_por_corte AS (
                             SELECT DISTINCT ON (u.id_expediente) 
                                 u.id_expediente,
                                 u.expediente,
                                 u.trata,
+                                u.es_trata_propia,
                                 u.descripcion_trata,
                                 u.descripcion,
                                 u.caratula,
@@ -3825,17 +3853,17 @@ async def get_tramite_detalle_periodo(
                                 p.destinatario AS analista,
                                 p.fecha AS fecha_recepcion_analista
                             FROM mv_{gerencia_clean}_universo u
-                            JOIN mvw_ee_pases_secgdu p ON p.id_expediente = u.id_expediente AND CAST(p.fecha AS date) <= CAST(:cut_off_date AS date)
+                            JOIN mvw_ee_pases_secgdu p ON p.id_expediente = u.id_expediente AND p.fecha::date <= CAST(:cut_off_date AS date)
                             ORDER BY u.id_expediente, p.fecha DESC
                         ),
                         subsanacion_abierta AS (
                             SELECT DISTINCT ON (d.id_expediente) d.id_expediente, true AS tiene_subsanacion
                             FROM destinatario_por_corte d
                             JOIN mvw_ee_actividades_secgdu a ON a.id_expediente = d.id_expediente 
-                                                           AND a.usuario_alta = d.analista 
                                                            AND a.nombre_tipo_actividad = 'SOLICITUD_SUBSANACION_TAD'::text 
-                                                           AND CAST(a.fecha_alta AS date) <= CAST(:cut_off_date AS date) 
-                                                           AND (a.fecha_cierre IS NULL OR CAST(a.fecha_cierre AS date) > CAST(:cut_off_date AS date))
+                                                           AND a.estado = 'PENDIENTE'::text
+                                                           AND a.fecha_alta::date <= CAST(:cut_off_date AS date) 
+                                                           AND (a.fecha_cierre IS NULL OR a.fecha_cierre::date > CAST(:cut_off_date AS date))
                             ORDER BY d.id_expediente, a.fecha_alta DESC
                         )
                         SELECT 
@@ -3851,7 +3879,15 @@ async def get_tramite_detalle_periodo(
                         FROM destinatario_por_corte d
                         CROSS JOIN cfg
                         LEFT JOIN subsanacion_abierta s ON s.id_expediente = d.id_expediente
-                        WHERE d.analista = ANY(cfg.analistas_oficiales)
+                        WHERE ((d.analista = ANY(cfg.analistas_oficiales)) OR (d.analista = ANY(cfg.buzones_ingreso)))
+                          AND NOT EXISTS (
+                              SELECT 1 FROM mv_{gerencia_clean}_gedos_egreso ge
+                              WHERE ge.id_expediente = d.id_expediente AND ge.fecha_egreso::date <= CAST(:cut_off_date AS date)
+                          )
+                          AND NOT EXISTS (
+                              SELECT 1 FROM mv_{gerencia_clean}_egresos_no_efectivos ne
+                              WHERE ne.id_expediente = d.id_expediente AND ne.fecha_ultimo_movimiento::date <= CAST(:cut_off_date AS date)
+                          )
                           AND (:trata = 'ALL' 
                                OR :trata = 'INTERVENCIONES' AND d.trata NOT IN (SELECT unnest(tratas_incluidas) FROM cfg_gestion_metas WHERE gerencia = :g)
                                OR :trata != 'INTERVENCIONES' AND d.trata = :trata)
