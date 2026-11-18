@@ -833,8 +833,14 @@ def get_reporte_consolidado_gerencia(gerencia: str, current_user: User = Depends
                         COALESCE(i.cant, 0) as "ING",
                         COALESCE(ef.cant, 0) as "EGR_EF",
                         COALESCE(ne.cant, 0) as "EGR_NE",
-                        COALESCE(SUM(s.stock_propio), 0) as "STOCK_PROPIO",
-                        COALESCE(SUM(s.stock_subs), 0) as "STOCK_SUBS"
+                        CASE 
+                            WHEN p.mes_label = to_char(CURRENT_DATE, 'YYYY-MM') THEN COALESCE(cs.cant, 0)
+                            ELSE COALESCE(SUM(s.stock_propio), 0)
+                        END as "STOCK_PROPIO",
+                        CASE 
+                            WHEN p.mes_label = to_char(CURRENT_DATE, 'YYYY-MM') THEN COALESCE(csub.cant, 0)
+                            ELSE COALESCE(SUM(s.stock_subs), 0)
+                        END as "STOCK_SUBS"
                     FROM periodos p
                     CROSS JOIN (
                         SELECT v.trata_code as trata,
@@ -852,7 +858,9 @@ def get_reporte_consolidado_gerencia(gerencia: str, current_user: User = Depends
                     LEFT JOIN egr_ef ef ON ef.mes_label = p.mes_label AND ef.trata = et.trata
                     LEFT JOIN egr_ne ne ON ne.mes_label = p.mes_label AND ne.trata = et.trata
                     LEFT JOIN stock_data s ON s.mes_label = p.mes_label AND s.trata = et.trata
-                    GROUP BY p.mes_label, 1, 2, 3, 4, o.ord, i.cant, ef.cant, ne.cant
+                    LEFT JOIN current_stock cs ON p.mes_label = to_char(CURRENT_DATE, 'YYYY-MM') AND cs.trata = et.trata
+                    LEFT JOIN current_subs csub ON p.mes_label = to_char(CURRENT_DATE, 'YYYY-MM') AND csub.trata = et.trata
+                    GROUP BY p.mes_label, 1, 2, 3, 4, o.ord, i.cant, ef.cant, ne.cant, cs.cant, csub.cant
                     ORDER BY o.ord, anio DESC, mes DESC
                 """
                 params = {"tratas_oficiales": [t for t in trata_codes if t != 'INTERVENCIONES'], "g": gerencia_clean}
