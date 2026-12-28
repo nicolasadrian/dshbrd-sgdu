@@ -16,182 +16,1132 @@ import {
 import { CABA_BARRIOS_GEO, CABA_VIEWBOX } from './cabaBarriosGeo.js';
 
 const FALLBACK_DATA = {
-  anio: 2026,
-  corte_mes: '2026-10',
-  corte_label: 'Octubre 2026',
-  inicio_label: 'Enero 2026',
-  escala: {
-    egresos_efectivos: 53799,
-    egresos_no_efectivos: 18506,
-    intervenciones_egresadas: 13610,
-    total_resueltos: 85915,
-    ingresos: 66708,
-    tasa_resolucion: 108.4,
-    analistas_activos: 310,
-    tratas_activas: 64,
-    mes_record: { mes: '2026-09', label: 'Sep', label_full: 'Septiembre', ingresos: 8730, egresos_efectivos: 6926, egresos_totales: 9634 },
-    pulso_mensual: [
-      { mes: '2026-01', label: 'Ene', label_full: 'Enero', ingresos: 6114, egresos_efectivos: 5241, egresos_totales: 6771 },
-      { mes: '2026-02', label: 'Feb', label_full: 'Febrero', ingresos: 5241, egresos_efectivos: 4403, egresos_totales: 5638 },
-      { mes: '2026-03', label: 'Mar', label_full: 'Marzo', ingresos: 6714, egresos_efectivos: 5104, egresos_totales: 6501 },
-      { mes: '2026-04', label: 'Abr', label_full: 'Abril', ingresos: 7217, egresos_efectivos: 5853, egresos_totales: 7472 },
-      { mes: '2026-05', label: 'May', label_full: 'Mayo', ingresos: 6993, egresos_efectivos: 5335, egresos_totales: 7778 },
-      { mes: '2026-06', label: 'Jun', label_full: 'Junio', ingresos: 8027, egresos_efectivos: 5917, egresos_totales: 9211 },
-      { mes: '2026-07', label: 'Jul', label_full: 'Julio', ingresos: 7089, egresos_efectivos: 5986, egresos_totales: 8047 },
-      { mes: '2026-08', label: 'Ago', label_full: 'Agosto', ingresos: 7774, egresos_efectivos: 6608, egresos_totales: 8381 },
-      { mes: '2026-09', label: 'Sep', label_full: 'Septiembre', ingresos: 8730, egresos_efectivos: 6926, egresos_totales: 9634 }
+  "anio": 2026,
+  "corte_mes": "2026-12",
+  "corte_label": "Diciembre 2026",
+  "inicio_label": "Enero 2026",
+  "generado_en": "2026-12-28",
+  "escala": {
+    "egresos_efectivos": 57329,
+    "egresos_no_efectivos": 34465,
+    "intervenciones_egresadas": 20355,
+    "total_resueltos": 112149,
+    "ingresos": 85047,
+    "tasa_resolucion": 107.9,
+    "analistas_activos": 306,
+    "tratas_activas": 64,
+    "mes_record": {
+      "mes": "2026-09",
+      "label": "Sep",
+      "label_full": "Septiembre",
+      "ingresos": 8859,
+      "egresos_efectivos": 5941,
+      "egresos_totales": 9778
+    },
+    "pulso_mensual": [
+      {
+        "mes": "2026-01",
+        "label": "Ene",
+        "label_full": "Enero",
+        "ingresos": 6114,
+        "egresos_efectivos": 4293,
+        "egresos_totales": 6738
+      },
+      {
+        "mes": "2026-02",
+        "label": "Feb",
+        "label_full": "Febrero",
+        "ingresos": 5241,
+        "egresos_efectivos": 3684,
+        "egresos_totales": 5552
+      },
+      {
+        "mes": "2026-03",
+        "label": "Mar",
+        "label_full": "Marzo",
+        "ingresos": 6714,
+        "egresos_efectivos": 4312,
+        "egresos_totales": 6450
+      },
+      {
+        "mes": "2026-04",
+        "label": "Abr",
+        "label_full": "Abril",
+        "ingresos": 7217,
+        "egresos_efectivos": 4876,
+        "egresos_totales": 7569
+      },
+      {
+        "mes": "2026-05",
+        "label": "May",
+        "label_full": "Mayo",
+        "ingresos": 6993,
+        "egresos_efectivos": 4380,
+        "egresos_totales": 7698
+      },
+      {
+        "mes": "2026-06",
+        "label": "Jun",
+        "label_full": "Junio",
+        "ingresos": 8027,
+        "egresos_efectivos": 4964,
+        "egresos_totales": 9275
+      },
+      {
+        "mes": "2026-07",
+        "label": "Jul",
+        "label_full": "Julio",
+        "ingresos": 7089,
+        "egresos_efectivos": 5025,
+        "egresos_totales": 8014
+      },
+      {
+        "mes": "2026-08",
+        "label": "Ago",
+        "label_full": "Agosto",
+        "ingresos": 7774,
+        "egresos_efectivos": 5535,
+        "egresos_totales": 8284
+      },
+      {
+        "mes": "2026-09",
+        "label": "Sep",
+        "label_full": "Septiembre",
+        "ingresos": 8859,
+        "egresos_efectivos": 5941,
+        "egresos_totales": 9778
+      },
+      {
+        "mes": "2026-10",
+        "label": "Oct",
+        "label_full": "Octubre",
+        "ingresos": 8353,
+        "egresos_efectivos": 5380,
+        "egresos_totales": 8454
+      },
+      {
+        "mes": "2026-11",
+        "label": "Nov",
+        "label_full": "Noviembre",
+        "ingresos": 7329,
+        "egresos_efectivos": 4854,
+        "egresos_totales": 7610
+      },
+      {
+        "mes": "2026-12",
+        "label": "Dic",
+        "label_full": "Diciembre",
+        "ingresos": 5337,
+        "egresos_efectivos": 4085,
+        "egresos_totales": 6372
+      }
     ]
   },
-  stock: {
-    inicio_total: 10330,
-    cierre_total: 1971,
-    absorbidos_total: 8359,
-    pct_baja_total: 80.9,
-    inicio_propio: 8250,
-    cierre_propio: 1809,
-    pct_baja_propio: 78.1,
-    racha_caida_meses: 7,
-    gerencias_mejoraron: 8,
-    gerencias_total: 8,
-    mensual: [
-      { mes: '2026-01', label: 'Ene', label_full: 'Enero', stock_propio: 8250, stock_total: 10330, subsanaciones: 846 },
-      { mes: '2026-02', label: 'Feb', label_full: 'Febrero', stock_propio: 7986, stock_total: 9844, subsanaciones: 880 },
-      { mes: '2026-03', label: 'Mar', label_full: 'Marzo', stock_propio: 8551, stock_total: 10311, subsanaciones: 1005 },
-      { mes: '2026-04', label: 'Abr', label_full: 'Abril', stock_propio: 8388, stock_total: 10071, subsanaciones: 1416 },
-      { mes: '2026-05', label: 'May', label_full: 'Mayo', stock_propio: 6546, stock_total: 7959, subsanaciones: 2961 },
-      { mes: '2026-06', label: 'Jun', label_full: 'Junio', stock_propio: 4657, stock_total: 5854, subsanaciones: 3873 },
-      { mes: '2026-07', label: 'Jul', label_full: 'Julio', stock_propio: 3944, stock_total: 4961, subsanaciones: 4331 },
-      { mes: '2026-08', label: 'Ago', label_full: 'Agosto', stock_propio: 3435, stock_total: 4251, subsanaciones: 4083 },
-      { mes: '2026-09', label: 'Sep', label_full: 'Septiembre', stock_propio: 2953, stock_total: 3511, subsanaciones: 3520 },
-      { mes: '2026-10', label: 'Oct', label_full: 'Octubre', stock_propio: 1809, stock_total: 1971, subsanaciones: 2649 }
+  "stock": {
+    "inicio_total": 10145,
+    "cierre_total": 3931,
+    "absorbidos_total": 6214,
+    "pct_baja_total": 61.3,
+    "inicio_propio": 8080,
+    "cierre_propio": 3645,
+    "pct_baja_propio": 54.9,
+    "pico": {
+      "mes": "2026-03",
+      "label": "Mar",
+      "label_full": "Marzo",
+      "stock_propio": 8452,
+      "stock_total": 10182,
+      "subsanaciones": 989
+    },
+    "racha_caida_meses": 9,
+    "gerencias_mejoraron": 8,
+    "gerencias_total": 8,
+    "mensual": [
+      {
+        "mes": "2026-01",
+        "label": "Ene",
+        "label_full": "Enero",
+        "stock_propio": 8080,
+        "stock_total": 10145,
+        "subsanaciones": 843
+      },
+      {
+        "mes": "2026-02",
+        "label": "Feb",
+        "label_full": "Febrero",
+        "stock_propio": 7840,
+        "stock_total": 9686,
+        "subsanaciones": 876
+      },
+      {
+        "mes": "2026-03",
+        "label": "Mar",
+        "label_full": "Marzo",
+        "stock_propio": 8452,
+        "stock_total": 10182,
+        "subsanaciones": 989
+      },
+      {
+        "mes": "2026-04",
+        "label": "Abr",
+        "label_full": "Abril",
+        "stock_propio": 8254,
+        "stock_total": 9921,
+        "subsanaciones": 1370
+      },
+      {
+        "mes": "2026-05",
+        "label": "May",
+        "label_full": "Mayo",
+        "stock_propio": 6551,
+        "stock_total": 7962,
+        "subsanaciones": 2742
+      },
+      {
+        "mes": "2026-06",
+        "label": "Jun",
+        "label_full": "Junio",
+        "stock_propio": 5578,
+        "stock_total": 6921,
+        "subsanaciones": 2631
+      },
+      {
+        "mes": "2026-07",
+        "label": "Jul",
+        "label_full": "Julio",
+        "stock_propio": 5223,
+        "stock_total": 6386,
+        "subsanaciones": 2770
+      },
+      {
+        "mes": "2026-08",
+        "label": "Ago",
+        "label_full": "Agosto",
+        "stock_propio": 4963,
+        "stock_total": 5843,
+        "subsanaciones": 2385
+      },
+      {
+        "mes": "2026-09",
+        "label": "Sep",
+        "label_full": "Septiembre",
+        "stock_propio": 4407,
+        "stock_total": 5121,
+        "subsanaciones": 2059
+      },
+      {
+        "mes": "2026-10",
+        "label": "Oct",
+        "label_full": "Octubre",
+        "stock_propio": 4478,
+        "stock_total": 5002,
+        "subsanaciones": 1852
+      },
+      {
+        "mes": "2026-11",
+        "label": "Nov",
+        "label_full": "Noviembre",
+        "stock_propio": 4488,
+        "stock_total": 4826,
+        "subsanaciones": 1776
+      },
+      {
+        "mes": "2026-12",
+        "label": "Dic",
+        "label_full": "Diciembre",
+        "stock_propio": 3645,
+        "stock_total": 3931,
+        "subsanaciones": 1780
+      }
     ],
-    por_gerencia: [
-      { key: 'contable', nombre: 'Contable', inicio: 486, cierre: 18, absorbidos: 468, pct_baja: 96.3 },
-      { key: 'usos', nombre: 'Usos del Suelo', inicio: 600, cierre: 64, absorbidos: 536, pct_baja: 89.3 },
-      { key: 'morfologia', nombre: 'Morfología', inicio: 411, cierre: 54, absorbidos: 357, pct_baja: 86.9 },
-      { key: 'catastro', nombre: 'Catastro', inicio: 2338, cierre: 439, absorbidos: 1899, pct_baja: 81.2 },
-      { key: 'instalaciones', nombre: 'Instalaciones', inicio: 3149, cierre: 634, absorbidos: 2515, pct_baja: 79.9 },
-      { key: 'etapa_proyecto', nombre: 'Etapa Proyecto', inicio: 747, cierre: 321, absorbidos: 426, pct_baja: 57.0 },
-      { key: 'aph', nombre: 'APH', inicio: 39, cierre: 18, absorbidos: 21, pct_baja: 53.8 },
-      { key: 'regularizacion', nombre: 'Regularización', inicio: 480, cierre: 261, absorbidos: 219, pct_baja: 45.6 }
+    "por_gerencia": [
+      {
+        "key": "morfologia",
+        "nombre": "Morfología",
+        "direccion": "DGIUR",
+        "inicio": 412,
+        "cierre": 70,
+        "absorbidos": 342,
+        "pct_baja": 83.0
+      },
+      {
+        "key": "usos",
+        "nombre": "Usos del Suelo",
+        "direccion": "DGIUR",
+        "inicio": 610,
+        "cierre": 144,
+        "absorbidos": 466,
+        "pct_baja": 76.4
+      },
+      {
+        "key": "aph",
+        "nombre": "APH",
+        "direccion": "DGIUR",
+        "inicio": 40,
+        "cierre": 11,
+        "absorbidos": 29,
+        "pct_baja": 72.5
+      },
+      {
+        "key": "contable",
+        "nombre": "Contable",
+        "direccion": "DGROC",
+        "inicio": 520,
+        "cierre": 222,
+        "absorbidos": 298,
+        "pct_baja": 57.3
+      },
+      {
+        "key": "instalaciones",
+        "nombre": "Instalaciones",
+        "direccion": "DGROC",
+        "inicio": 2933,
+        "cierre": 1329,
+        "absorbidos": 1604,
+        "pct_baja": 54.7
+      },
+      {
+        "key": "etapa_proyecto",
+        "nombre": "Etapa Proyecto",
+        "direccion": "DGROC",
+        "inicio": 747,
+        "cierre": 343,
+        "absorbidos": 404,
+        "pct_baja": 54.1
+      },
+      {
+        "key": "catastro",
+        "nombre": "Catastro",
+        "direccion": "DGROC",
+        "inicio": 2338,
+        "cierre": 1143,
+        "absorbidos": 1195,
+        "pct_baja": 51.1
+      },
+      {
+        "key": "regularizacion",
+        "nombre": "Regularización",
+        "direccion": "DGROC",
+        "inicio": 480,
+        "cierre": 383,
+        "absorbidos": 97,
+        "pct_baja": 20.2
+      }
     ]
   },
-  velocidad: {
-    mediana_inicio_dias: 30.0,
-    mediana_cierre_dias: 14.3,
-    pct_mejora_tiempos: 52.3,
-    mensual: [
-      { mes: '2026-01', label: 'Ene', casos: 3361, mediana_dias: 38.6 },
-      { mes: '2026-02', label: 'Feb', casos: 3115, mediana_dias: 27.7 },
-      { mes: '2026-03', label: 'Mar', casos: 3364, mediana_dias: 25.7 },
-      { mes: '2026-04', label: 'Abr', casos: 3855, mediana_dias: 25.1 },
-      { mes: '2026-05', label: 'May', casos: 3536, mediana_dias: 23.0 },
-      { mes: '2026-06', label: 'Jun', casos: 3800, mediana_dias: 20.5 },
-      { mes: '2026-07', label: 'Jul', casos: 4058, mediana_dias: 19.0 },
-      { mes: '2026-08', label: 'Ago', casos: 4613, mediana_dias: 11.9 },
-      { mes: '2026-09', label: 'Sep', casos: 4682, mediana_dias: 12.1 }
+  "velocidad": {
+    "mediana_inicio_dias": 29.9,
+    "mediana_cierre_dias": 18.1,
+    "pct_mejora_tiempos": 39.5,
+    "mensual": [
+      {
+        "mes": "2026-01",
+        "label": "Ene",
+        "casos": 3334,
+        "mediana_dias": 38.5
+      },
+      {
+        "mes": "2026-02",
+        "label": "Feb",
+        "casos": 3029,
+        "mediana_dias": 26.6
+      },
+      {
+        "mes": "2026-03",
+        "label": "Mar",
+        "casos": 3419,
+        "mediana_dias": 26.6
+      },
+      {
+        "mes": "2026-04",
+        "label": "Abr",
+        "casos": 3859,
+        "mediana_dias": 25.6
+      },
+      {
+        "mes": "2026-05",
+        "label": "May",
+        "casos": 3465,
+        "mediana_dias": 22.8
+      },
+      {
+        "mes": "2026-06",
+        "label": "Jun",
+        "casos": 3865,
+        "mediana_dias": 21.0
+      },
+      {
+        "mes": "2026-07",
+        "label": "Jul",
+        "casos": 4036,
+        "mediana_dias": 19.8
+      },
+      {
+        "mes": "2026-08",
+        "label": "Ago",
+        "casos": 4522,
+        "mediana_dias": 12.0
+      },
+      {
+        "mes": "2026-09",
+        "label": "Sep",
+        "casos": 4781,
+        "mediana_dias": 14.7
+      },
+      {
+        "mes": "2026-10",
+        "label": "Oct",
+        "casos": 4298,
+        "mediana_dias": 15.8
+      },
+      {
+        "mes": "2026-11",
+        "label": "Nov",
+        "casos": 3778,
+        "mediana_dias": 22.9
+      },
+      {
+        "mes": "2026-12",
+        "label": "Dic",
+        "casos": 3267,
+        "mediana_dias": 15.8
+      }
     ],
-    tratas_aceleradas: [
-      { gerencia: 'morfologia', area: 'Morfología', trata: 'MDUG0107A', nombre: 'Fijación de LFI', dias_inicio: 190.3, dias_cierre: 3.2, pct_baja: 98.3, casos: 163 },
-      { gerencia: 'instalaciones', area: 'Instalaciones', trata: 'MDUG2201A', nombre: 'Ventilación Mecánica', dias_inicio: 57.9, dias_cierre: 31.7, pct_baja: 45.3, casos: 1072 },
-      { gerencia: 'catastro', area: 'Catastro', trata: 'MDUG0134N', nombre: 'Estado Parcelario', dias_inicio: 46.0, dias_cierre: 26.7, pct_baja: 42.0, casos: 4589 },
-      { gerencia: 'instalaciones', area: 'Instalaciones', trata: 'MDUG2101A', nombre: 'Prevención Incendios', dias_inicio: 91.3, dias_cierre: 53.2, pct_baja: 41.7, casos: 579 },
-      { gerencia: 'contable', area: 'Contable', trata: 'MDUG1501J', nombre: 'Permiso de Obra', dias_inicio: 51.4, dias_cierre: 33.9, pct_baja: 34.0, casos: 304 },
-      { gerencia: 'etapa_proyecto', area: 'Obra Civil', trata: 'MDUG3001A', nombre: 'Etapa Proyecto', dias_inicio: 104.9, dias_cierre: 76.4, pct_baja: 27.2, casos: 1181 }
+    "tratas_aceleradas": [
+      {
+        "gerencia": "instalaciones",
+        "area": "Instalaciones",
+        "trata": "MDUG2901A",
+        "nombre": "Elevadores / Transporte",
+        "dias_inicio": 125.8,
+        "dias_cierre": 56.0,
+        "pct_baja": 55.5,
+        "casos": 472
+      },
+      {
+        "gerencia": "instalaciones",
+        "area": "Instalaciones",
+        "trata": "MDUG2101A",
+        "nombre": "Prevención Incendios",
+        "dias_inicio": 91.5,
+        "dias_cierre": 43.6,
+        "pct_baja": 52.3,
+        "casos": 531
+      },
+      {
+        "gerencia": "usos",
+        "area": "Usos",
+        "trata": "MDUG4001A",
+        "nombre": "Consulta de Usos",
+        "dias_inicio": 94.9,
+        "dias_cierre": 47.0,
+        "pct_baja": 50.5,
+        "casos": 353
+      },
+      {
+        "gerencia": "catastro",
+        "area": "Catastro",
+        "trata": "MDUG0134N",
+        "nombre": "Estado Parcelario",
+        "dias_inicio": 46.0,
+        "dias_cierre": 27.9,
+        "pct_baja": 39.3,
+        "casos": 4566
+      },
+      {
+        "gerencia": "catastro",
+        "area": "Catastro",
+        "trata": "MDUG0115B",
+        "nombre": "Plano de Mensura Particular",
+        "dias_inicio": 137.6,
+        "dias_cierre": 85.9,
+        "pct_baja": 37.6,
+        "casos": 185
+      },
+      {
+        "gerencia": "contable",
+        "area": "Contable",
+        "trata": "MDUG3001A",
+        "nombre": "Liquidación Etapa Proyecto",
+        "dias_inicio": 45.9,
+        "dias_cierre": 29.2,
+        "pct_baja": 36.4,
+        "casos": 882
+      }
     ],
-    subsanaciones_pico: 4331,
-    subsanaciones_pico_mes: 'Julio',
-    subsanaciones_cierre: 2649,
-    subsanaciones_pct_baja: 38.8
+    "subsanaciones_pico": 2770,
+    "subsanaciones_pico_mes": "Julio",
+    "subsanaciones_cierre": 1780,
+    "subsanaciones_pct_baja": 35.7
   },
-  ciudad: {
-    permisos_obra: 1690,
-    m2_permisados: 2663209,
-    m2_construir: 1484400,
-    m2_ampliar: 339302,
-    m2_modificar: 839507,
-    barrios_activos: 48,
-    top_barrios: [
-      { barrio: 'Palermo', permisos: 160, m2: 377526 },
-      { barrio: 'Núñez', permisos: 74, m2: 317494 },
-      { barrio: 'Villa Devoto', permisos: 140, m2: 185497 },
-      { barrio: 'Belgrano', permisos: 81, m2: 177137 },
-      { barrio: 'Caballito', permisos: 88, m2: 167984 }
+  "ciudad": {
+    "permisos_obra": 2191,
+    "m2_permisados": 3081106,
+    "m2_construir": 1710215,
+    "m2_ampliar": 366955,
+    "m2_modificar": 1003936,
+    "barrios_activos": 48,
+    "top_barrios": [
+      {
+        "barrio": "Palermo",
+        "permisos": 198,
+        "m2": 409091
+      },
+      {
+        "barrio": "Núñez",
+        "permisos": 101,
+        "m2": 333244
+      },
+      {
+        "barrio": "Belgrano",
+        "permisos": 103,
+        "m2": 204158
+      },
+      {
+        "barrio": "Villa Devoto",
+        "permisos": 163,
+        "m2": 194689
+      },
+      {
+        "barrio": "Saavedra",
+        "permisos": 112,
+        "m2": 188573
+      }
     ],
-    por_barrio: [
-      { key: 'PALERMO', barrio: 'Palermo', comuna: 14, permisos: 160, m2: 377526, m2_nueva: 193346, m2_modif: 171614, m2_ampl: 12566, conformes: 55, rank: 1 },
-      { key: 'NUNEZ', barrio: 'Núñez', comuna: 13, permisos: 74, m2: 317494, m2_nueva: 137642, m2_modif: 66358, m2_ampl: 113493, conformes: 37, rank: 2 },
-      { key: 'VILLA DEVOTO', barrio: 'Villa Devoto', comuna: 11, permisos: 140, m2: 185497, m2_nueva: 85401, m2_modif: 94096, m2_ampl: 6000, conformes: 67, rank: 3 },
-      { key: 'BELGRANO', barrio: 'Belgrano', comuna: 13, permisos: 81, m2: 177137, m2_nueva: 97301, m2_modif: 76679, m2_ampl: 3157, conformes: 28, rank: 4 },
-      { key: 'CABALLITO', barrio: 'Caballito', comuna: 6, permisos: 88, m2: 167984, m2_nueva: 104402, m2_modif: 47447, m2_ampl: 16134, conformes: 46, rank: 5 },
-      { key: 'PUERTO MADERO', barrio: 'Puerto Madero', comuna: 1, permisos: 3, m2: 152274, m2_nueva: 94760, m2_modif: 54257, m2_ampl: 3257, conformes: 2, rank: 6 },
-      { key: 'VILLA URQUIZA', barrio: 'Villa Urquiza', comuna: 12, permisos: 108, m2: 113027, m2_nueva: 92085, m2_modif: 14245, m2_ampl: 6697, conformes: 59, rank: 7 },
-      { key: 'SAAVEDRA', barrio: 'Saavedra', comuna: 12, permisos: 87, m2: 84372, m2_nueva: 48780, m2_modif: 10658, m2_ampl: 24934, conformes: 35, rank: 8 },
-      { key: 'COLEGIALES', barrio: 'Colegiales', comuna: 13, permisos: 44, m2: 71449, m2_nueva: 44627, m2_modif: 25711, m2_ampl: 1111, conformes: 17, rank: 9 },
-      { key: 'ALMAGRO', barrio: 'Almagro', comuna: 5, permisos: 52, m2: 70358, m2_nueva: 28681, m2_modif: 28250, m2_ampl: 13427, conformes: 31, rank: 10 },
-      { key: 'VILLA CRESPO', barrio: 'Villa Crespo', comuna: 15, permisos: 53, m2: 70084, m2_nueva: 48409, m2_modif: 18233, m2_ampl: 3442, conformes: 34, rank: 11 },
-      { key: 'FLORES', barrio: 'Flores', comuna: 7, permisos: 71, m2: 68357, m2_nueva: 42208, m2_modif: 10855, m2_ampl: 15295, conformes: 38, rank: 12 },
-      { key: 'BALVANERA', barrio: 'Balvanera', comuna: 3, permisos: 21, m2: 59345, m2_nueva: 34701, m2_modif: 20352, m2_ampl: 4291, conformes: 12, rank: 13 },
-      { key: 'VILLA LURO', barrio: 'Villa Luro', comuna: 10, permisos: 34, m2: 50849, m2_nueva: 19228, m2_modif: 5170, m2_ampl: 26451, conformes: 23, rank: 14 },
-      { key: 'VILLA ORTUZAR', barrio: 'Villa Ortúzar', comuna: 15, permisos: 27, m2: 47289, m2_nueva: 40299, m2_modif: 6556, m2_ampl: 433, conformes: 9, rank: 15 },
-      { key: 'CHACARITA', barrio: 'Chacarita', comuna: 15, permisos: 24, m2: 46031, m2_nueva: 20552, m2_modif: 21196, m2_ampl: 4283, conformes: 9, rank: 16 },
-      { key: 'VILLA DEL PARQUE', barrio: 'Villa del Parque', comuna: 11, permisos: 59, m2: 45298, m2_nueva: 33519, m2_modif: 10182, m2_ampl: 1597, conformes: 26, rank: 17 },
-      { key: 'RECOLETA', barrio: 'Recoleta', comuna: 2, permisos: 27, m2: 43978, m2_nueva: 27036, m2_modif: 12084, m2_ampl: 4858, conformes: 17, rank: 18 },
-      { key: 'MATADEROS', barrio: 'Mataderos', comuna: 9, permisos: 52, m2: 39316, m2_nueva: 31556, m2_modif: 3718, m2_ampl: 4042, conformes: 30, rank: 19 },
-      { key: 'VILLA PUEYRREDON', barrio: 'Villa Pueyrredón', comuna: 12, permisos: 47, m2: 34699, m2_nueva: 29931, m2_modif: 2031, m2_ampl: 2736, conformes: 16, rank: 20 },
-      { key: 'SAN NICOLAS', barrio: 'San Nicolás', comuna: 1, permisos: 9, m2: 33948, m2_nueva: 6258, m2_modif: 16548, m2_ampl: 11142, conformes: 4, rank: 21 },
-      { key: 'MONTE CASTRO', barrio: 'Monte Castro', comuna: 10, permisos: 25, m2: 33695, m2_nueva: 8175, m2_modif: 3054, m2_ampl: 22465, conformes: 21, rank: 22 },
-      { key: 'PARQUE CHACABUCO', barrio: 'Parque Chacabuco', comuna: 7, permisos: 24, m2: 25109, m2_nueva: 13577, m2_modif: 8105, m2_ampl: 3427, conformes: 19, rank: 23 },
-      { key: 'MONSERRAT', barrio: 'Monserrat', comuna: 1, permisos: 12, m2: 23965, m2_nueva: 3751, m2_modif: 12203, m2_ampl: 8011, conformes: 8, rank: 24 },
-      { key: 'LINIERS', barrio: 'Liniers', comuna: 9, permisos: 45, m2: 23417, m2_nueva: 17982, m2_modif: 4080, m2_ampl: 1355, conformes: 20, rank: 25 },
-      { key: 'RETIRO', barrio: 'Retiro', comuna: 1, permisos: 6, m2: 23235, m2_nueva: 0, m2_modif: 21993, m2_ampl: 1242, conformes: 5, rank: 26 },
-      { key: 'VILLA SOLDATI', barrio: 'Villa Soldati', comuna: 8, permisos: 5, m2: 21472, m2_nueva: 21053, m2_modif: 255, m2_ampl: 163, conformes: 2, rank: 27 },
-      { key: 'BOEDO', barrio: 'Boedo', comuna: 5, permisos: 15, m2: 20733, m2_nueva: 14839, m2_modif: 5428, m2_ampl: 466, conformes: 24, rank: 28 },
-      { key: 'FLORESTA', barrio: 'Floresta', comuna: 10, permisos: 20, m2: 19589, m2_nueva: 5818, m2_modif: 5764, m2_ampl: 8007, conformes: 11, rank: 29 },
-      { key: 'BARRACAS', barrio: 'Barracas', comuna: 4, permisos: 10, m2: 19096, m2_nueva: 13323, m2_modif: 4469, m2_ampl: 1303, conformes: 16, rank: 30 },
-      { key: 'VILLA SANTA RITA', barrio: 'Villa Santa Rita', comuna: 11, permisos: 22, m2: 18969, m2_nueva: 12835, m2_modif: 5663, m2_ampl: 471, conformes: 15, rank: 31 },
-      { key: 'VILLA RIACHUELO', barrio: 'Villa Riachuelo', comuna: 8, permisos: 13, m2: 17902, m2_nueva: 15965, m2_modif: 1442, m2_ampl: 494, conformes: 9, rank: 32 },
-      { key: 'COGHLAN', barrio: 'Coghlan', comuna: 12, permisos: 20, m2: 17334, m2_nueva: 12781, m2_modif: 4248, m2_ampl: 306, conformes: 19, rank: 33 },
-      { key: 'LA BOCA', barrio: 'La Boca', comuna: 4, permisos: 8, m2: 17096, m2_nueva: 8494, m2_modif: 5587, m2_ampl: 3016, conformes: 4, rank: 34 },
-      { key: 'VILLA GRAL. MITRE', barrio: 'Villa Gral. Mitre', comuna: 11, permisos: 21, m2: 13117, m2_nueva: 6387, m2_modif: 5580, m2_ampl: 1150, conformes: 13, rank: 35 },
-      { key: 'VILLA LUGANO', barrio: 'Villa Lugano', comuna: 8, permisos: 17, m2: 12823, m2_nueva: 3932, m2_modif: 7422, m2_ampl: 1469, conformes: 9, rank: 36 },
-      { key: 'PARQUE CHAS', barrio: 'Parque Chas', comuna: 15, permisos: 16, m2: 12056, m2_nueva: 6702, m2_modif: 4656, m2_ampl: 697, conformes: 20, rank: 37 },
-      { key: 'CONSTITUCION', barrio: 'Constitución', comuna: 1, permisos: 7, m2: 11876, m2_nueva: 4887, m2_modif: 6755, m2_ampl: 234, conformes: 4, rank: 38 },
-      { key: 'AGRONOMIA', barrio: 'Agronomía', comuna: 15, permisos: 18, m2: 11011, m2_nueva: 9015, m2_modif: 1140, m2_ampl: 856, conformes: 8, rank: 39 },
-      { key: 'SAN CRISTOBAL', barrio: 'San Cristóbal', comuna: 3, permisos: 8, m2: 9713, m2_nueva: 7377, m2_modif: 1942, m2_ampl: 394, conformes: 9, rank: 40 },
-      { key: 'VELEZ SARSFIELD', barrio: 'Vélez Sarsfield', comuna: 10, permisos: 17, m2: 8930, m2_nueva: 6934, m2_modif: 968, m2_ampl: 1029, conformes: 19, rank: 41 },
-      { key: 'PATERNAL', barrio: 'Paternal', comuna: 15, permisos: 13, m2: 6021, m2_nueva: 4496, m2_modif: 548, m2_ampl: 977, conformes: 11, rank: 42 },
-      { key: 'NUEVA POMPEYA', barrio: 'Nueva Pompeya', comuna: 4, permisos: 8, m2: 5522, m2_nueva: 688, m2_modif: 4337, m2_ampl: 496, conformes: 5, rank: 43 },
-      { key: 'SAN TELMO', barrio: 'San Telmo', comuna: 1, permisos: 4, m2: 4736, m2_nueva: 1169, m2_modif: 3136, m2_ampl: 430, conformes: 2, rank: 44 },
-      { key: 'PARQUE PATRICIOS', barrio: 'Parque Patricios', comuna: 4, permisos: 10, m2: 4534, m2_nueva: 1019, m2_modif: 3112, m2_ampl: 402, conformes: 11, rank: 45 },
-      { key: 'PARQUE AVELLANEDA', barrio: 'Parque Avellaneda', comuna: 9, permisos: 11, m2: 3878, m2_nueva: 2907, m2_modif: 588, m2_ampl: 382, conformes: 13, rank: 46 },
-      { key: 'VILLA REAL', barrio: 'Villa Real', comuna: 10, permisos: 11, m2: 3504, m2_nueva: 2752, m2_modif: 477, m2_ampl: 274, conformes: 9, rank: 47 },
-      { key: 'VERSALLES', barrio: 'Versalles', comuna: 10, permisos: 6, m2: 3144, m2_nueva: 2591, m2_modif: 248, m2_ampl: 305, conformes: 15, rank: 48 }
+    "por_barrio": [
+      {
+        "key": "PALERMO",
+        "barrio": "Palermo",
+        "comuna": 14,
+        "permisos": 198,
+        "m2": 409091,
+        "m2_nueva": 222837,
+        "m2_modif": 168991,
+        "m2_ampl": 17263,
+        "conformes": 0,
+        "rank": 1
+      },
+      {
+        "key": "NUNEZ",
+        "barrio": "Núñez",
+        "comuna": 13,
+        "permisos": 101,
+        "m2": 333244,
+        "m2_nueva": 150318,
+        "m2_modif": 69087,
+        "m2_ampl": 113839,
+        "conformes": 0,
+        "rank": 2
+      },
+      {
+        "key": "BELGRANO",
+        "barrio": "Belgrano",
+        "comuna": 13,
+        "permisos": 103,
+        "m2": 204158,
+        "m2_nueva": 109894,
+        "m2_modif": 86906,
+        "m2_ampl": 7358,
+        "conformes": 0,
+        "rank": 3
+      },
+      {
+        "key": "VILLA DEVOTO",
+        "barrio": "Villa Devoto",
+        "comuna": 11,
+        "permisos": 163,
+        "m2": 194689,
+        "m2_nueva": 88752,
+        "m2_modif": 99654,
+        "m2_ampl": 6283,
+        "conformes": 0,
+        "rank": 4
+      },
+      {
+        "key": "SAAVEDRA",
+        "barrio": "Saavedra",
+        "comuna": 12,
+        "permisos": 112,
+        "m2": 188573,
+        "m2_nueva": 80380,
+        "m2_modif": 80557,
+        "m2_ampl": 27636,
+        "conformes": 0,
+        "rank": 5
+      },
+      {
+        "key": "CABALLITO",
+        "barrio": "Caballito",
+        "comuna": 6,
+        "permisos": 109,
+        "m2": 182242,
+        "m2_nueva": 116161,
+        "m2_modif": 49652,
+        "m2_ampl": 16429,
+        "conformes": 0,
+        "rank": 6
+      },
+      {
+        "key": "PUERTO MADERO",
+        "barrio": "Puerto Madero",
+        "comuna": 1,
+        "permisos": 3,
+        "m2": 152274,
+        "m2_nueva": 94760,
+        "m2_modif": 54257,
+        "m2_ampl": 3257,
+        "conformes": 0,
+        "rank": 7
+      },
+      {
+        "key": "VILLA URQUIZA",
+        "barrio": "Villa Urquiza",
+        "comuna": 12,
+        "permisos": 139,
+        "m2": 124847,
+        "m2_nueva": 93344,
+        "m2_modif": 24433,
+        "m2_ampl": 7070,
+        "conformes": 0,
+        "rank": 8
+      },
+      {
+        "key": "COLEGIALES",
+        "barrio": "Colegiales",
+        "comuna": 13,
+        "permisos": 58,
+        "m2": 83036,
+        "m2_nueva": 47890,
+        "m2_modif": 31965,
+        "m2_ampl": 3182,
+        "conformes": 0,
+        "rank": 9
+      },
+      {
+        "key": "BALVANERA",
+        "barrio": "Balvanera",
+        "comuna": 3,
+        "permisos": 29,
+        "m2": 82647,
+        "m2_nueva": 34818,
+        "m2_modif": 41835,
+        "m2_ampl": 5995,
+        "conformes": 0,
+        "rank": 10
+      },
+      {
+        "key": "ALMAGRO",
+        "barrio": "Almagro",
+        "comuna": 5,
+        "permisos": 63,
+        "m2": 81588,
+        "m2_nueva": 39053,
+        "m2_modif": 29026,
+        "m2_ampl": 13509,
+        "conformes": 0,
+        "rank": 11
+      },
+      {
+        "key": "VILLA CRESPO",
+        "barrio": "Villa Crespo",
+        "comuna": 15,
+        "permisos": 69,
+        "m2": 81416,
+        "m2_nueva": 58333,
+        "m2_modif": 18974,
+        "m2_ampl": 4109,
+        "conformes": 0,
+        "rank": 12
+      },
+      {
+        "key": "FLORES",
+        "barrio": "Flores",
+        "comuna": 7,
+        "permisos": 91,
+        "m2": 77562,
+        "m2_nueva": 51076,
+        "m2_modif": 11427,
+        "m2_ampl": 15060,
+        "conformes": 0,
+        "rank": 13
+      },
+      {
+        "key": "VILLA LURO",
+        "barrio": "Villa Luro",
+        "comuna": 10,
+        "permisos": 46,
+        "m2": 54298,
+        "m2_nueva": 22403,
+        "m2_modif": 5273,
+        "m2_ampl": 26622,
+        "conformes": 0,
+        "rank": 14
+      },
+      {
+        "key": "RECOLETA",
+        "barrio": "Recoleta",
+        "comuna": 2,
+        "permisos": 31,
+        "m2": 51754,
+        "m2_nueva": 34559,
+        "m2_modif": 12298,
+        "m2_ampl": 4896,
+        "conformes": 0,
+        "rank": 15
+      },
+      {
+        "key": "VILLA DEL PARQUE",
+        "barrio": "Villa del Parque",
+        "comuna": 11,
+        "permisos": 68,
+        "m2": 50324,
+        "m2_nueva": 38134,
+        "m2_modif": 10605,
+        "m2_ampl": 1585,
+        "conformes": 0,
+        "rank": 16
+      },
+      {
+        "key": "VILLA ORTUZAR",
+        "barrio": "Villa Ortúzar",
+        "comuna": 15,
+        "permisos": 33,
+        "m2": 49387,
+        "m2_nueva": 40299,
+        "m2_modif": 8581,
+        "m2_ampl": 506,
+        "conformes": 0,
+        "rank": 17
+      },
+      {
+        "key": "MATADEROS",
+        "barrio": "Mataderos",
+        "comuna": 9,
+        "permisos": 69,
+        "m2": 45135,
+        "m2_nueva": 35515,
+        "m2_modif": 4432,
+        "m2_ampl": 5189,
+        "conformes": 0,
+        "rank": 18
+      },
+      {
+        "key": "MONSERRAT",
+        "barrio": "Monserrat",
+        "comuna": 1,
+        "permisos": 13,
+        "m2": 44680,
+        "m2_nueva": 24466,
+        "m2_modif": 12203,
+        "m2_ampl": 8011,
+        "conformes": 0,
+        "rank": 19
+      },
+      {
+        "key": "CHACARITA",
+        "barrio": "Chacarita",
+        "comuna": 15,
+        "permisos": 27,
+        "m2": 43952,
+        "m2_nueva": 18209,
+        "m2_modif": 21196,
+        "m2_ampl": 4547,
+        "conformes": 0,
+        "rank": 20
+      },
+      {
+        "key": "SAN NICOLAS",
+        "barrio": "San Nicolás",
+        "comuna": 1,
+        "permisos": 12,
+        "m2": 35824,
+        "m2_nueva": 6258,
+        "m2_modif": 18345,
+        "m2_ampl": 11221,
+        "conformes": 0,
+        "rank": 21
+      },
+      {
+        "key": "VILLA PUEYRREDON",
+        "barrio": "Villa Pueyrredón",
+        "comuna": 12,
+        "permisos": 56,
+        "m2": 35777,
+        "m2_nueva": 30864,
+        "m2_modif": 2133,
+        "m2_ampl": 2780,
+        "conformes": 0,
+        "rank": 22
+      },
+      {
+        "key": "MONTE CASTRO",
+        "barrio": "Monte Castro",
+        "comuna": 10,
+        "permisos": 35,
+        "m2": 34378,
+        "m2_nueva": 8271,
+        "m2_modif": 3336,
+        "m2_ampl": 22770,
+        "conformes": 0,
+        "rank": 23
+      },
+      {
+        "key": "PARQUE CHACABUCO",
+        "barrio": "Parque Chacabuco",
+        "comuna": 7,
+        "permisos": 32,
+        "m2": 29970,
+        "m2_nueva": 14468,
+        "m2_modif": 11815,
+        "m2_ampl": 3687,
+        "conformes": 0,
+        "rank": 24
+      },
+      {
+        "key": "NUEVA POMPEYA",
+        "barrio": "Nueva Pompeya",
+        "comuna": 4,
+        "permisos": 13,
+        "m2": 27680,
+        "m2_nueva": 22582,
+        "m2_modif": 4450,
+        "m2_ampl": 648,
+        "conformes": 0,
+        "rank": 25
+      },
+      {
+        "key": "LINIERS",
+        "barrio": "Liniers",
+        "comuna": 9,
+        "permisos": 52,
+        "m2": 25765,
+        "m2_nueva": 18497,
+        "m2_modif": 5396,
+        "m2_ampl": 1872,
+        "conformes": 0,
+        "rank": 26
+      },
+      {
+        "key": "BOEDO",
+        "barrio": "Boedo",
+        "comuna": 5,
+        "permisos": 23,
+        "m2": 25354,
+        "m2_nueva": 19312,
+        "m2_modif": 5474,
+        "m2_ampl": 567,
+        "conformes": 0,
+        "rank": 27
+      },
+      {
+        "key": "PARQUE CHAS",
+        "barrio": "Parque Chas",
+        "comuna": 15,
+        "permisos": 18,
+        "m2": 23396,
+        "m2_nueva": 6702,
+        "m2_modif": 15947,
+        "m2_ampl": 748,
+        "conformes": 0,
+        "rank": 28
+      },
+      {
+        "key": "RETIRO",
+        "barrio": "Retiro",
+        "comuna": 1,
+        "permisos": 6,
+        "m2": 23235,
+        "m2_nueva": 0,
+        "m2_modif": 21993,
+        "m2_ampl": 1242,
+        "conformes": 0,
+        "rank": 29
+      },
+      {
+        "key": "VILLA SOLDATI",
+        "barrio": "Villa Soldati",
+        "comuna": 8,
+        "permisos": 6,
+        "m2": 21482,
+        "m2_nueva": 21053,
+        "m2_modif": 265,
+        "m2_ampl": 163,
+        "conformes": 0,
+        "rank": 30
+      },
+      {
+        "key": "FLORESTA",
+        "barrio": "Floresta",
+        "comuna": 10,
+        "permisos": 24,
+        "m2": 20187,
+        "m2_nueva": 6201,
+        "m2_modif": 5848,
+        "m2_ampl": 8138,
+        "conformes": 0,
+        "rank": 31
+      },
+      {
+        "key": "BARRACAS",
+        "barrio": "Barracas",
+        "comuna": 4,
+        "permisos": 14,
+        "m2": 19510,
+        "m2_nueva": 13323,
+        "m2_modif": 4651,
+        "m2_ampl": 1536,
+        "conformes": 0,
+        "rank": 32
+      },
+      {
+        "key": "VILLA SANTA RITA",
+        "barrio": "Villa Santa Rita",
+        "comuna": 11,
+        "permisos": 29,
+        "m2": 18987,
+        "m2_nueva": 13652,
+        "m2_modif": 4771,
+        "m2_ampl": 564,
+        "conformes": 0,
+        "rank": 33
+      },
+      {
+        "key": "COGHLAN",
+        "barrio": "Coghlan",
+        "comuna": 12,
+        "permisos": 25,
+        "m2": 18489,
+        "m2_nueva": 9460,
+        "m2_modif": 8531,
+        "m2_ampl": 498,
+        "conformes": 0,
+        "rank": 34
+      },
+      {
+        "key": "VILLA RIACHUELO",
+        "barrio": "Villa Riachuelo",
+        "comuna": 8,
+        "permisos": 14,
+        "m2": 17902,
+        "m2_nueva": 15965,
+        "m2_modif": 1442,
+        "m2_ampl": 494,
+        "conformes": 0,
+        "rank": 35
+      },
+      {
+        "key": "LA BOCA",
+        "barrio": "La Boca",
+        "comuna": 4,
+        "permisos": 8,
+        "m2": 17096,
+        "m2_nueva": 8494,
+        "m2_modif": 5587,
+        "m2_ampl": 3016,
+        "conformes": 0,
+        "rank": 36
+      },
+      {
+        "key": "SAN CRISTOBAL",
+        "barrio": "San Cristóbal",
+        "comuna": 3,
+        "permisos": 10,
+        "m2": 15303,
+        "m2_nueva": 7377,
+        "m2_modif": 1942,
+        "m2_ampl": 5985,
+        "conformes": 0,
+        "rank": 37
+      },
+      {
+        "key": "CONSTITUCION",
+        "barrio": "Constitución",
+        "comuna": 1,
+        "permisos": 10,
+        "m2": 13347,
+        "m2_nueva": 6357,
+        "m2_modif": 6755,
+        "m2_ampl": 234,
+        "conformes": 0,
+        "rank": 38
+      },
+      {
+        "key": "VILLA LUGANO",
+        "barrio": "Villa Lugano",
+        "comuna": 8,
+        "permisos": 19,
+        "m2": 13286,
+        "m2_nueva": 4395,
+        "m2_modif": 7422,
+        "m2_ampl": 1469,
+        "conformes": 0,
+        "rank": 39
+      },
+      {
+        "key": "VILLA GRAL. MITRE",
+        "barrio": "Villa Gral. Mitre",
+        "comuna": 11,
+        "permisos": 26,
+        "m2": 12373,
+        "m2_nueva": 6706,
+        "m2_modif": 4421,
+        "m2_ampl": 1245,
+        "conformes": 0,
+        "rank": 40
+      },
+      {
+        "key": "SAN TELMO",
+        "barrio": "San Telmo",
+        "comuna": 1,
+        "permisos": 7,
+        "m2": 11623,
+        "m2_nueva": 1883,
+        "m2_modif": 9263,
+        "m2_ampl": 477,
+        "conformes": 0,
+        "rank": 41
+      },
+      {
+        "key": "AGRONOMIA",
+        "barrio": "Agronomía",
+        "comuna": 15,
+        "permisos": 23,
+        "m2": 11479,
+        "m2_nueva": 9224,
+        "m2_modif": 1264,
+        "m2_ampl": 991,
+        "conformes": 0,
+        "rank": 42
+      },
+      {
+        "key": "VELEZ SARSFIELD",
+        "barrio": "Vélez Sarsfield",
+        "comuna": 10,
+        "permisos": 21,
+        "m2": 9442,
+        "m2_nueva": 7213,
+        "m2_modif": 1102,
+        "m2_ampl": 1126,
+        "conformes": 0,
+        "rank": 43
+      },
+      {
+        "key": "PARQUE PATRICIOS",
+        "barrio": "Parque Patricios",
+        "comuna": 4,
+        "permisos": 13,
+        "m2": 6343,
+        "m2_nueva": 1019,
+        "m2_modif": 4921,
+        "m2_ampl": 402,
+        "conformes": 0,
+        "rank": 44
+      },
+      {
+        "key": "PATERNAL",
+        "barrio": "Paternal",
+        "comuna": 15,
+        "permisos": 17,
+        "m2": 6171,
+        "m2_nueva": 4496,
+        "m2_modif": 630,
+        "m2_ampl": 1046,
+        "conformes": 0,
+        "rank": 45
+      },
+      {
+        "key": "PARQUE AVELLANEDA",
+        "barrio": "Parque Avellaneda",
+        "comuna": 9,
+        "permisos": 13,
+        "m2": 5446,
+        "m2_nueva": 4476,
+        "m2_modif": 588,
+        "m2_ampl": 382,
+        "conformes": 0,
+        "rank": 46
+      },
+      {
+        "key": "VERSALLES",
+        "barrio": "Versalles",
+        "comuna": 10,
+        "permisos": 8,
+        "m2": 4045,
+        "m2_nueva": 3424,
+        "m2_modif": 316,
+        "m2_ampl": 305,
+        "conformes": 0,
+        "rank": 47
+      },
+      {
+        "key": "VILLA REAL",
+        "barrio": "Villa Real",
+        "comuna": 10,
+        "permisos": 13,
+        "m2": 3874,
+        "m2_nueva": 2752,
+        "m2_modif": 635,
+        "m2_ampl": 487,
+        "conformes": 0,
+        "rank": 48
+      }
     ],
-    conformes_obra: 936,
-    conformes_m2: 734940
+    "conformes_obra": 1008,
+    "conformes_m2": 0
   },
-  ciudad3d: {
-    atipicas_total: 5679,
-    atipicas_con_dispo: 4557,
-    atipicas_trazadas: 2121,
-    atipicas_pct: 80.2,
-    troneras_wf_total: 3221,
-    troneras_listas_c3d: 2939,
-    troneras_listas_pct: 91.2,
-    troneras_dispo: 2886,
-    troneras_total_geom: 22893,
-    troneras_irregulares: 6135
+  "ciudad3d": {
+    "atipicas_total": 5681,
+    "atipicas_con_dispo": 5079,
+    "atipicas_trazadas": 2558,
+    "atipicas_pct": 89.4,
+    "troneras_wf_total": 4252,
+    "troneras_listas_c3d": 3195,
+    "troneras_listas_pct": 75.1,
+    "troneras_dispo": 2886,
+    "troneras_total_geom": 22893,
+    "troneras_irregulares": 6135
   },
-  logros_areas: [
-    { area: 'Contable', insignia: 'menos stock (486 → 18)', metrica: '−96%' },
-    { area: 'Instalaciones', insignia: 'expedientes menos en stock', metrica: '−2.515' },
-    { area: 'Catastro', insignia: 'egresos efectivos resueltos', metrica: '23.719' },
-    { area: 'Usos del Suelo', insignia: 'menos stock (600 → 64)', metrica: '−89%' },
-    { area: 'Morfología', insignia: 'tiempo en Fijación de LFI', metrica: '−98%' },
-    { area: 'Etapa Proyecto', insignia: 'intervenciones resueltas', metrica: '2.275' },
-    { area: 'APH', insignia: 'intervenciones resueltas', metrica: '1.959' },
-    { area: 'Regularización', insignia: 'egresos efectivos resueltos', metrica: '1.996' }
+  "logros_areas": [
+    {
+      "area": "Contable",
+      "insignia": "menos stock (520 → 222)",
+      "metrica": "−57%"
+    },
+    {
+      "area": "Instalaciones",
+      "insignia": "expedientes menos en stock",
+      "metrica": "−1.604"
+    },
+    {
+      "area": "Catastro",
+      "insignia": "egresos efectivos resueltos",
+      "metrica": "29.415"
+    },
+    {
+      "area": "Usos del Suelo",
+      "insignia": "menos stock (610 → 144)",
+      "metrica": "−76%"
+    },
+    {
+      "area": "Morfología",
+      "insignia": "menos stock (412 → 70)",
+      "metrica": "−83%"
+    },
+    {
+      "area": "Etapa Proyecto",
+      "insignia": "intervenciones resueltas",
+      "metrica": "2.820"
+    },
+    {
+      "area": "APH",
+      "insignia": "intervenciones resueltas",
+      "metrica": "2.554"
+    },
+    {
+      "area": "Regularización",
+      "insignia": "egresos efectivos resueltos",
+      "metrica": "2.542"
+    }
   ]
 };
 
@@ -486,6 +1436,20 @@ function renderAll(data) {
   const { escala, stock, velocidad, ciudad, ciudad3d, logros_areas } = data;
 
   document.getElementById('corte-badge').textContent = data.corte_label;
+
+  // 1/9 Marquee dinámico sincronizado con datos en vivo
+  const marqueeEl = document.querySelector('.marquee-track');
+  if (marqueeEl) {
+    const chunk = `
+      <span>−${fmtDec(stock.pct_baja_total, 1)}% STOCK</span><i>·</i>
+      <span>${fmtInt(escala.total_resueltos)} RESUELTOS</span><i>·</i>
+      <span>−${fmtDec(velocidad.pct_mejora_tiempos, 1)}% TIEMPOS</span><i>·</i>
+      <span>${stock.gerencias_mejoraron} DE ${stock.gerencias_total} GERENCIAS</span><i>·</i>
+      <span>${fmtM2Short(ciudad.m2_permisados)} m²</span><i>·</i>
+      <span>CIUDAD 3D</span><i>·</i>
+    `;
+    marqueeEl.innerHTML = chunk + chunk;
+  }
 
   // 2/9 Escala
   document.getElementById('s2-total').textContent = fmtInt(escala.total_resueltos);
@@ -886,8 +1850,8 @@ function applyCabaStoryStage(stageIdx) {
   const m2El = document.getElementById('s6-b-m2');
   const shareEl = document.getElementById('s6-b-share');
   const permEl = document.getElementById('s6-b-perm');
-  const confEl = document.getElementById('s6-b-conf');
   const nuevaEl = document.getElementById('s6-b-nueva');
+  const modifEl = document.getElementById('s6-b-modif');
   const sN = document.getElementById('s6-b-seg-nueva');
   const sM = document.getElementById('s6-b-seg-modif');
   const sA = document.getElementById('s6-b-seg-ampl');
@@ -914,8 +1878,8 @@ function applyCabaStoryStage(stageIdx) {
     if (m2El) m2El.textContent = `${fmtInt(ciudad.m2_permisados)} m²`;
     if (shareEl) shareEl.textContent = 'permisados en 2026';
     if (permEl) permEl.textContent = fmtInt(ciudad.permisos_obra);
-    if (confEl) confEl.textContent = fmtInt(ciudad.conformes_obra);
     if (nuevaEl) nuevaEl.textContent = `${fmtCompactM2(ciudad.m2_construir)} m²`;
+    if (modifEl) modifEl.textContent = `${fmtCompactM2(ciudad.m2_modificar)} m²`;
 
     const cSum = Math.max(1, (ciudad.m2_construir || 0) + (ciudad.m2_modificar || 0) + (ciudad.m2_ampliar || 0));
     if (sN) sN.style.width = `${((ciudad.m2_construir / cSum) * 100).toFixed(1)}%`;
@@ -991,7 +1955,7 @@ function applyCabaStoryStage(stageIdx) {
     tag.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`);
   }
 
-  const totalCiudadM2 = Math.max(1, ciudad.m2_permisados || 2663209);
+  const totalCiudadM2 = Math.max(1, ciudad.m2_permisados || 3081106);
   const sharePct = (info.m2 / totalCiudadM2) * 100;
 
   if (kickerEl) kickerEl.textContent = `TOP 5 · #${info.rank} · COMUNA ${info.comuna || geo.comuna}`;
@@ -999,8 +1963,8 @@ function applyCabaStoryStage(stageIdx) {
   if (m2El) m2El.textContent = `${fmtInt(info.m2)} m²`;
   if (shareEl) shareEl.textContent = `${fmtDec(sharePct, 1)}% de CABA`;
   if (permEl) permEl.textContent = fmtInt(info.permisos);
-  if (confEl) confEl.textContent = fmtInt(info.conformes || 0);
   if (nuevaEl) nuevaEl.textContent = `${fmtCompactM2(info.m2_nueva)} m²`;
+  if (modifEl) modifEl.textContent = `${fmtCompactM2(info.m2_modif)} m²`;
 
   const bSum = Math.max(1, (info.m2_nueva || 0) + (info.m2_modif || 0) + (info.m2_ampl || 0));
   if (sN) sN.style.width = `${((info.m2_nueva / bSum) * 100).toFixed(1)}%`;

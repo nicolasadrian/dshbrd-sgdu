@@ -130,9 +130,28 @@ def _mes_full(ym: str) -> str:
     return MESES_ES.get(ym.split("-")[1], (ym, ym))[1]
 
 
+COMUNA_BY_BARRIO = {
+    "AGRONOMIA": 15, "ALMAGRO": 5, "BALVANERA": 3, "BARRACAS": 4,
+    "BELGRANO": 13, "BOEDO": 5, "CABALLITO": 6, "CHACARITA": 15,
+    "COGHLAN": 12, "COLEGIALES": 13, "CONSTITUCION": 1, "FLORES": 7,
+    "FLORESTA": 10, "LA BOCA": 4, "LINIERS": 9, "MATADEROS": 9,
+    "MONSERRAT": 1, "MONTE CASTRO": 10, "NUEVA POMPEYA": 4, "NUNEZ": 13,
+    "PALERMO": 14, "PARQUE AVELLANEDA": 9, "PARQUE CHACABUCO": 7,
+    "PARQUE CHAS": 15, "PARQUE PATRICIOS": 4, "PATERNAL": 15,
+    "PUERTO MADERO": 1, "RECOLETA": 2, "RETIRO": 1, "SAAVEDRA": 12,
+    "SAN CRISTOBAL": 3, "SAN NICOLAS": 1, "SAN TELMO": 1,
+    "VELEZ SARSFIELD": 10, "VERSALLES": 10, "VILLA CRESPO": 15,
+    "VILLA DEL PARQUE": 11, "VILLA DEVOTO": 11, "VILLA GRAL. MITRE": 11,
+    "VILLA LUGANO": 8, "VILLA LURO": 10, "VILLA ORTUZAR": 15,
+    "VILLA PUEYRREDON": 12, "VILLA REAL": 10, "VILLA RIACHUELO": 8,
+    "VILLA SANTA RITA": 11, "VILLA SOLDATI": 8, "VILLA URQUIZA": 12,
+}
+
+
 def _safe_fetchall(conn, sql: str, params: dict | None = None):
     try:
-        return conn.execute(text(sql), params or {}).fetchall()
+        with conn.begin_nested():
+            return conn.execute(text(sql), params or {}).fetchall()
     except Exception as exc:
         logger.warning(f"Wrapped query warning: {exc}")
         return []
@@ -140,8 +159,9 @@ def _safe_fetchall(conn, sql: str, params: dict | None = None):
 
 def _safe_scalar(conn, sql: str, params: dict | None = None, default=0):
     try:
-        val = conn.execute(text(sql), params or {}).scalar()
-        return val if val is not None else default
+        with conn.begin_nested():
+            val = conn.execute(text(sql), params or {}).scalar()
+            return val if val is not None else default
     except Exception as exc:
         logger.warning(f"Wrapped scalar warning: {exc}")
         return default
@@ -525,21 +545,22 @@ def build_wrapped_2026_payload() -> Dict[str, Any]:
             GROUP BY TRIM(barrio)
         """)
 
-        ref_comunas_rows = _safe_fetchall(conn, "SELECT TRIM(barrio), comuna::int FROM ref_caba_barrios")
-        comuna_by_key = {_norm_barrio(r[0]): int(r[1]) for r in ref_comunas_rows if r[0]}
+        comuna_by_key = dict(COMUNA_BY_BARRIO)
+        has_conformes_mv = bool(_safe_scalar(conn, "SELECT to_regclass('public.mvw_conformes_obra') IS NOT NULL", default=False))
 
-        conf_barrios_rows = _safe_fetchall(conn, """
-            SELECT TRIM(barrio), COUNT(*)::int
-            FROM mvw_conformes_obra
-            WHERE fecha_creacion >= '2026-01-01' AND fecha_creacion < '2027-01-01'
-              AND barrio IS NOT NULL AND TRIM(barrio) != ''
-            GROUP BY TRIM(barrio)
-        """)
         conf_by_key: Dict[str, int] = {}
-        for r in conf_barrios_rows:
-            k = _norm_barrio(r[0])
-            if k in PRETTY_BARRIO_NAMES:
-                conf_by_key[k] = conf_by_key.get(k, 0) + int(r[1])
+        if has_conformes_mv:
+            conf_barrios_rows = _safe_fetchall(conn, """
+                SELECT TRIM(barrio), COUNT(*)::int
+                FROM mvw_conformes_obra
+                WHERE fecha_creacion >= '2026-01-01' AND fecha_creacion < '2027-01-01'
+                  AND barrio IS NOT NULL AND TRIM(barrio) != ''
+                GROUP BY TRIM(barrio)
+            """)
+            for r in conf_barrios_rows:
+                k = _norm_barrio(r[0])
+                if k in PRETTY_BARRIO_NAMES:
+                    conf_by_key[k] = conf_by_key.get(k, 0) + int(r[1])
 
         barrios_agg: Dict[str, Dict[str, Any]] = {}
         for r in all_barrios_rows:
@@ -572,14 +593,24 @@ def build_wrapped_2026_payload() -> Dict[str, Any]:
             for b in por_barrio[:5]
         ]
 
-        conf_row = _safe_fetchall(conn, """
-            SELECT COUNT(*)::int,
-                   ROUND(SUM(COALESCE(sup_total_afectada, 0))::numeric, 0)::bigint
-            FROM mvw_conformes_obra
-            WHERE fecha_creacion >= '2026-01-01' AND fecha_creacion < '2027-01-01'
-        """)
-        conformes_cant = int(conf_row[0][0]) if conf_row and conf_row[0][0] else 0
-        conformes_m2 = int(conf_row[0][1]) if conf_row and conf_row[0][1] else 0
+        conformes_cant = 0
+        conformes_m2 = 0
+        if has_conformes_mv:
+            conf_row = _safe_fetchall(conn, """
+                SELECT COUNT(*)::int,
+                       ROUND(SUM(COALESCE(sup_total_afectada, 0))::numeric, 0)::bigint
+                FROM mvw_conformes_obra
+                WHERE fecha_creacion >= '2026-01-01' AND fecha_creacion < '2027-01-01'
+            """)
+            conformes_cant = int(conf_row[0][0]) if conf_row and conf_row[0][0] else 0
+            conformes_m2 = int(conf_row[0][1]) if conf_row and conf_row[0][1] else 0
+        if conformes_cant == 0:
+            conformes_cant = int(_safe_scalar(conn, """
+                SELECT COUNT(*)::int
+                FROM mv_regularizacion_gedos_egreso
+                WHERE fecha_egreso >= '2026-01-01' AND fecha_egreso < '2027-01-01'
+                  AND TRIM(trata) = 'MDUG0141A'
+            """, default=0))
 
         # ------------------------------------------------------------------
         # 4. CIUDAD 3D: MANZANAS ATÍPICAS Y TRONERAS (sade_db + geo-mdr)
@@ -751,7 +782,7 @@ def build_wrapped_2026_payload() -> Dict[str, Any]:
 @router.get("/api/wrapped/2026")
 async def get_wrapped_2026():
     """Endpoint público con el resumen anual SGDU Wrapped 2026 (cache 10 min)."""
-    cache_key = "wrapped_2026_v2"
+    cache_key = "wrapped_2026_v3"
     hit, data = cached_response(cache_key, ttl_seconds=600)
     if hit:
         return data
