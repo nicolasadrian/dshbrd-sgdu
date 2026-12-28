@@ -6,7 +6,7 @@
    ========================================================================== */
 
 :root {
-  --font-display: 'Anton SC', 'Archivo', sans-serif;
+  --font-display: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-num: 'Readex Pro', 'Archivo', sans-serif;
   --font: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
@@ -29,12 +29,12 @@
 
   --px: clamp(18px, 4vw, 56px);
 
-  /* Dual-axis responsive tokens: Anton SC display + Readex Pro SemiBold numbers */
+  /* Dual-axis responsive tokens: Archivo Black/ExtraBold text + Readex Pro SemiBold numbers */
   --t-year:  clamp(5.2rem, min(22vw, 27dvh), 18rem);
   --t-mega:  clamp(2.8rem, min(10.5vw, 13.2dvh), 8.2rem);
   --t-hero:  clamp(2.3rem, min(7.8vw, 10.2dvh), 6rem);
-  --t-h2:    clamp(2rem, min(5.9vw, 7.6dvh), 4.9rem);
-  --t-punch: clamp(1.28rem, min(3.3vw, 4.1dvh), 2.55rem);
+  --t-h2:    clamp(1.8rem, min(5.2vw, 6.8dvh), 4.3rem);
+  --t-punch: clamp(1.18rem, min(2.9vw, 3.6dvh), 2.25rem);
   --t-stat:  clamp(1.22rem, min(3vw, 4.1dvh), 2.45rem);
 }
 
@@ -348,7 +348,7 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .slide.is-active .b4 { transition-delay: 260ms; }
 
 /* ==========================================================================
-   ANTON SC POSTER DISPLAY TYPOGRAPHY + READEX PRO SEMIBOLD NUMBERS
+   ARCHIVO EDITORIAL DISPLAY TYPOGRAPHY + READEX PRO SEMIBOLD NUMBERS
    ========================================================================== */
 .mega-num {
   display: block;
@@ -363,20 +363,18 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .h2-big {
   font-family: var(--font-display);
   font-size: var(--t-h2);
-  font-weight: 400;
-  font-synthesis-weight: none;
+  font-weight: 900;
   line-height: 1.02;
-  letter-spacing: 0.015em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .h2-punch {
   font-family: var(--font-display);
   font-size: var(--t-punch);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  line-height: 1.04;
-  letter-spacing: 0.015em;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -484,10 +482,9 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .cover-h1 {
   font-family: var(--font-display);
   font-size: var(--t-h2);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  line-height: 1.04;
-  letter-spacing: 0.015em;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 /* Flush Bottom Full-Bleed Marquee */
@@ -505,10 +502,9 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   gap: 24px;
   width: max-content;
   font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.4vw, 1.24rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  letter-spacing: 0.06em;
+  font-size: clamp(0.82rem, 1.15vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
   animation: marqueeRoll 24s linear infinite;
 }
 .marquee-track i { font-style: normal; color: rgba(255, 255, 255, 0.55); }
@@ -717,11 +713,10 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 .eight-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, min(4.7vw, 6dvh), 3.7rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  line-height: 1.02;
-  letter-spacing: 0.015em;
+  font-size: clamp(1.55rem, min(4vw, 5.2dvh), 3.15rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 .eight-h2 em { font-style: normal; }
 .eight-right { text-align: right; display: flex; align-items: baseline; gap: 10px; }
@@ -924,11 +919,10 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 .m2-sub {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, min(2.6vw, 3.3dvh), 2.05rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
+  font-size: clamp(1.1rem, min(2.3vw, 3dvh), 1.85rem);
+  font-weight: 800;
   color: #7DD3FC;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
 }
 
 .m2-mix { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -1081,20 +1075,18 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .caba-spot-top { display: flex; flex-direction: column; gap: 4px; }
 .caba-spot-kicker {
   font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.3vw, 1.18rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  letter-spacing: 0.07em;
+  font-size: clamp(0.76rem, 1.02vw, 0.92rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
   color: #FFD700;
-  line-height: 1.05;
+  line-height: 1.1;
 }
 .caba-spot-name {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, min(4.8vw, 6.2dvh), 4.1rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  line-height: 0.98;
-  letter-spacing: 0.015em;
+  font-size: clamp(1.85rem, min(4vw, 5.4dvh), 3.45rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: #FFFFFF;
 }
 
@@ -1168,10 +1160,9 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 .caba-dock-lbl {
   font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 400;
-  font-synthesis-weight: none;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
   color: rgba(255, 255, 255, 0.68);
 }
 .caba-story-steps {
@@ -1225,106 +1216,174 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .caba-step.is-current .caba-step-name { color: #FFD700; }
 
 /* ==========================================================================
-   7/9 · CIUDAD 3D — CORTE DIAGONAL FULL-BLEED AZUL / AMARILLO
+   7/9 · CIUDAD 3D — MOSAICO FULL-BLEED DE NÚMEROS (CERO PORCENTAJES · CERO VACÍO)
    ========================================================================== */
 .slide-c3d {
-  position: absolute;
-  inset: 0;
-  background: #0076bb;
-}
-
-.c3d-diagonal-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.c3d-poly-yellow {
-  position: absolute;
-  inset: 0;
-  background: #FFD700;
-  clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%);
-}
-
-.c3d-grid {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.c3d-half {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(20px, 4dvh, 48px) clamp(24px, 5vw, 72px);
-}
-.half-blue   { color: #FFFFFF; }
-.half-yellow { color: #002845; }
-
-.c3d-block {
-  width: 100%;
-  max-width: 500px;
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 3dvh, 30px);
+  padding: 0;
+}
+
+.c3d-head {
+  width: 100%;
+  padding: clamp(6px, 1.2dvh, 14px) var(--px) clamp(10px, 1.5dvh, 16px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.c3d-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, min(4.2vw, 5.4dvh), 3.3rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.c3d-head-sub {
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.05vw, 0.96rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFD700;
+  white-space: nowrap;
+}
+
+.c3d-mosaic {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: #002845;
+}
+
+.c3d-zone {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #002845;
+}
+
+.c3d-hero-field {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: clamp(20px, 3.8dvh, 44px) clamp(20px, 3.4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 2dvh, 22px);
+  overflow: hidden;
+}
+
+/* Subtle 3D architectural isometric grid texture inside each color field */
+.zone-blue .c3d-hero-field {
+  background-color: #0076bb;
+  background-image:
+    linear-gradient(30deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  color: #FFFFFF;
+}
+.zone-yellow .c3d-hero-field {
+  background-color: #FFD700;
+  background-image:
+    linear-gradient(30deg, rgba(0, 40, 69, 0.07) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(0, 40, 69, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  color: #002845;
 }
 
 .c3d-kicker {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  letter-spacing: 0.08em;
+  font-size: clamp(0.84rem, 1.25vw, 1.08rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }
 
-.c3d-ring-pair { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 32px); }
-.ring-box { position: relative; width: clamp(102px, min(14vw, 19dvh), 166px); height: clamp(102px, min(14vw, 19dvh), 166px); flex-shrink: 0; }
-.ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring-bg      { fill: none; stroke: rgba(255, 255, 255, 0.24); stroke-width: 12; }
-.ring-bg-dark { fill: none; stroke: rgba(0, 40, 69, 0.16); stroke-width: 12; }
-.ring-fg-yellow, .ring-fg-navy {
-  fill: none; stroke-width: 12; stroke-linecap: round;
-  stroke-dasharray: 326.73; stroke-dashoffset: 326.73;
-  transition: stroke-dashoffset 1000ms var(--ease) 140ms;
+.c3d-hero-val {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.8dvh, 10px);
 }
-.ring-fg-yellow { stroke: #FFD700; }
-.ring-fg-navy   { stroke: #004571; }
-
-.ring-val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-num); font-size: clamp(0.98rem, 1.65vw, 1.55rem); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.c3d-nums { display: flex; flex-direction: column; gap: 3px; }
 .mega-num-c3d {
   display: block;
   font-family: var(--font-num);
-  font-size: clamp(2.55rem, min(8.4vw, 11.2dvh), 6.5rem);
+  font-size: clamp(3rem, min(9.2vw, 13.5dvh), 7.8rem);
   font-weight: 600;
-  line-height: 0.98;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  font-variant-numeric: proportional-nums;
+}
+.c3d-hero-lbl {
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, min(1.85vw, 2.5dvh), 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  opacity: 0.92;
+}
+
+/* Visual proportional bar (no percentage numbers) */
+.c3d-meter {
+  width: 100%;
+  height: clamp(8px, 1.2dvh, 12px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+}
+.c3d-meter.meter-dark { background: rgba(0, 40, 69, 0.18); }
+.c3d-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease) 180ms;
+}
+.slide.is-active .c3d-meter-fill { transform: scaleX(1); }
+.fill-yellow { background: #FFD700; }
+.fill-navy   { background: #004571; }
+
+/* Flush Full-Bleed Bottom Number Bands (Zero Dead Space) */
+.c3d-sub-bands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: #002845;
+  flex-shrink: 0;
+}
+.c3d-sub-cell {
+  padding: clamp(14px, 2.8dvh, 30px) clamp(16px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  color: #FFFFFF;
+}
+.sc-blue-mid  { background: #005a94; }
+.sc-blue-deep { background: #003558; }
+.sc-navy      { background: #004571; }
+.sc-ink       { background: #002845; }
+
+.c3d-sub-num {
+  font-family: var(--font-num);
+  font-size: clamp(1.65rem, min(3.8vw, 5.2dvh), 3.25rem);
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: proportional-nums;
 }
-.c3d-nums > span { font-size: clamp(0.92rem, 1.3vw, 1.16rem); font-weight: 700; opacity: 0.9; }
-
-.c3d-mini-row {
-  display: flex; justify-content: space-between; gap: 14px;
-  padding-top: 16px;
-  border-top: 2px solid rgba(255, 255, 255, 0.3);
-  font-size: clamp(0.88rem, 1.2vw, 1.06rem);
+.c3d-sub-lbl {
+  font-family: var(--font);
+  font-size: clamp(0.76rem, 1.05vw, 0.94rem);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.half-yellow .c3d-mini-row { border-top-color: rgba(0, 40, 69, 0.24); }
-.c3d-mini-row strong { font-family: var(--font-num); font-weight: 600; font-size: clamp(1.06rem, 1.5vw, 1.38rem); letter-spacing: -0.015em; }
-
-.c3d-seam-badge {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 8;
-  background: #004571;
-  color: #FFFFFF;
-  padding: 10px 24px;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 400;
-  font-synthesis-weight: none;
-  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 /* ==========================================================================
@@ -1347,14 +1406,13 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 .recap-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, min(4.5vw, 5.8dvh), 3.45rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
+  font-size: clamp(1.55rem, min(4vw, 5.2dvh), 3.1rem);
+  font-weight: 900;
   line-height: 1.02;
-  letter-spacing: 0.015em;
+  letter-spacing: -0.03em;
   color: #FFFFFF;
 }
-.recap-corte { font-family: var(--font-display); font-size: clamp(1rem, 1.4vw, 1.22rem); font-weight: 400; font-synthesis-weight: none; letter-spacing: 0.1em; color: #FFD700; white-space: nowrap; flex-shrink: 0; }
+.recap-corte { font-family: var(--font-display); font-size: clamp(0.78rem, 1.08vw, 0.96rem); font-weight: 800; letter-spacing: 0.08em; color: #FFD700; white-space: nowrap; flex-shrink: 0; }
 
 .recap-bands {
   flex: 1;
@@ -1395,7 +1453,7 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 
 .rr-info  { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.rr-title { font-family: var(--font-display); font-size: clamp(1.28rem, 2.1vw, 1.85rem); font-weight: 400; font-synthesis-weight: none; letter-spacing: 0.015em; line-height: 1.04; }
+.rr-title { font-family: var(--font-display); font-size: clamp(1.12rem, 1.85vw, 1.62rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
 .rr-sub   { font-size: clamp(0.82rem, 1.15vw, 1rem); font-weight: 700; opacity: 0.84; font-variant-numeric: tabular-nums; }
 
 /* ==========================================================================
@@ -1410,8 +1468,8 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   display: flex; flex-direction: column; align-items: center; text-align: center;
   gap: clamp(16px, 2.8dvh, 28px);
 }
-.closing-pill { font-family: var(--font-display); font-size: clamp(1rem, 1.35vw, 1.24rem); font-weight: 400; font-synthesis-weight: none; letter-spacing: 0.09em; text-transform: uppercase; }
-.closing-h2   { font-family: var(--font-display); font-size: clamp(2.6rem, min(7.4vw, 9.6dvh), 6.2rem); font-weight: 400; font-synthesis-weight: none; line-height: 1.02; letter-spacing: 0.015em; text-wrap: balance; }
+.closing-pill { font-family: var(--font-display); font-size: clamp(0.8rem, 1.1vw, 0.98rem); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.closing-h2   { font-family: var(--font-display); font-size: clamp(2.2rem, min(6.2vw, 8.2dvh), 5.1rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
 .closing-message {
   max-width: 590px; display: flex; flex-direction: column; gap: 10px;
   font-size: clamp(0.98rem, min(1.9vw, 2.4dvh), 1.35rem); font-weight: 600; line-height: 1.36;
@@ -1423,11 +1481,10 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   align-items: center;
   gap: 4px;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, min(3vw, 3.8dvh), 2.35rem);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
+  font-size: clamp(1.25rem, min(2.6vw, 3.4dvh), 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
   color: #FFD700;
 }
 .closing-2027-prefix { white-space: nowrap; }
@@ -1444,7 +1501,7 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
   /* 1/9 Mobile */
   .cover-foot { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .cover-h1   { font-size: clamp(1.8rem, 7.6vw, 2.55rem); }
+  .cover-h1   { font-size: clamp(1.55rem, 6.8vw, 2.25rem); }
 
   /* 2/9 Mobile */
   .scale-top { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -1518,21 +1575,23 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .caba-story-steps { gap: 5px; }
   .caba-step-name { font-size: 0.62rem; }
 
-  /* 7/9 Mobile: Diagonal Horizontal Split */
-  .c3d-poly-yellow { clip-path: polygon(0 53%, 100% 47%, 100% 100%, 0 100%); }
-  .c3d-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-  .c3d-half { padding: 16px var(--px); }
-  .c3d-block { gap: 10px; }
-  .ring-box { width: 86px; height: 86px; }
-  .ring-val { font-size: 0.88rem; }
-  .mega-num-c3d { font-size: 2.5rem; }
-  .c3d-mini-row { padding-top: 8px; }
-  .c3d-seam-badge { padding: 7px 14px; font-size: 0.95rem; }
+  /* 7/9 Mobile: Mosaico vertical full-bleed (cero espacios vacíos, cero porcentajes) */
+  .c3d-head { padding: 4px var(--px) 8px; gap: 8px; }
+  .c3d-h2 { font-size: 1.38rem; }
+  .c3d-head-sub { font-size: 0.62rem; letter-spacing: 0.05em; }
+  .c3d-mosaic { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .c3d-hero-field { padding: 14px var(--px); gap: 8px; }
+  .c3d-kicker { font-size: 0.76rem; }
+  .mega-num-c3d { font-size: clamp(2.55rem, 11vw, 3.6rem); }
+  .c3d-hero-lbl { font-size: 0.95rem; }
+  .c3d-sub-cell { padding: 11px var(--px); gap: 2px; }
+  .c3d-sub-num { font-size: 1.45rem; }
+  .c3d-sub-lbl { font-size: 0.7rem; }
 
   /* 8/9 Mobile */
   .rb-inner { grid-template-columns: 1fr; align-content: center; gap: 3px; }
   .rr-num { font-size: clamp(1.95rem, min(9.2vw, 5.4dvh), 2.75rem); }
-  .rr-title { font-size: 1.32rem; }
+  .rr-title { font-size: 1.08rem; }
   .rr-sub   { font-size: 0.76rem; }
 
   /* 9/9 Mobile */
@@ -1554,12 +1613,14 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .caba-spot-m2 { font-size: 1.2rem; }
   .caba-stat strong { font-size: 0.92rem; }
   .caba-step-name { font-size: 0.58rem; }
-  .ring-box { width: 72px; height: 72px; }
-  .ring-val { font-size: 0.78rem; }
-  .mega-num-c3d { font-size: 2.15rem; }
-  .c3d-half { padding: 10px var(--px); }
+  .c3d-hero-field { padding: 10px var(--px); gap: 6px; }
+  .mega-num-c3d { font-size: 2.25rem; }
+  .c3d-hero-lbl { font-size: 0.84rem; }
+  .c3d-sub-cell { padding: 8px var(--px); }
+  .c3d-sub-num { font-size: 1.22rem; }
+  .c3d-sub-lbl { font-size: 0.64rem; }
   .rr-num { font-size: 1.75rem; }
-  .rr-title { font-size: 1.15rem; }
+  .rr-title { font-size: 0.98rem; }
   .rr-sub { font-size: 0.7rem; }
 }
 
@@ -1678,7 +1739,7 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 100%;
-  transition: transform 540ms var(--ease), opacity 280ms ease, background-size 1150ms cubic-bezier(0.65, 0, 0.35, 1) 260ms, color 420ms ease 300ms !important;
+  transition: transform 540ms var(--ease), opacity 280ms ease, background-size 860ms cubic-bezier(0.65, 0, 0.35, 1) 180ms, color 360ms ease 220ms !important;
 }
 .slide.is-active .au-highlight-text {
   background-size: 100% 100%;
@@ -1710,7 +1771,7 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   align-items: center;
   vertical-align: baseline;
   white-space: nowrap;
-  letter-spacing: 0.015em !important;
+  letter-spacing: -0.025em !important;
 }
 .au-swap-stage {
   position: relative;
@@ -1732,14 +1793,14 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;
-  letter-spacing: 0.015em !important;
+  letter-spacing: -0.025em !important;
 }
 .au-swap-layer.is-exiting {
   pointer-events: none;
 }
 .au-swap-char {
   display: inline-block;
-  letter-spacing: 0.015em !important;
+  letter-spacing: -0.025em !important;
   will-change: transform, opacity;
 }
 .au-swap-out-up {

@@ -12,7 +12,7 @@
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Archivo:wght@600;700;800&family=Readex+Pro:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Readex+Pro:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./src/wrapped2026.css">
 </head>
 <body>
@@ -283,61 +283,64 @@
                 </div>
             </section>
 
-            <!-- 7/9 · CIUDAD 3D (CORTE DIAGONAL FULL-BLEED AZUL / AMARILLO) -->
-            <section class="slide slide-c3d" data-index="6" data-theme="split-c3d" data-duration="7000" aria-label="Ciudad 3D">
-                <div class="c3d-diagonal-bg" aria-hidden="true">
-                    <div class="c3d-poly-yellow"></div>
+            <!-- 7/9 · CIUDAD 3D (MOSAICO FULL-BLEED DE NÚMEROS · CERO PORCENTAJES · CERO ESPACIOS VACÍOS) -->
+            <section class="slide slide-c3d" data-index="6" data-theme="navy" data-duration="7200" aria-label="Ciudad 3D">
+                <div class="c3d-head">
+                    <h2 class="c3d-h2">
+                        <span class="mask-line"><span class="beat b1" data-au-split="words" data-au-delay="40" data-au-step="60">Ciudad 3D.</span></span>
+                    </h2>
+                    <span class="c3d-head-sub beat b2">Manzanas atípicas y troneras</span>
                 </div>
 
-                <div class="c3d-grid">
-                    <div class="c3d-half half-blue">
-                        <div class="c3d-block beat b1">
+                <div class="c3d-mosaic">
+                    <!-- BLOQUE IZQUIERDO / SUPERIOR: MANZANAS ATÍPICAS -->
+                    <div class="c3d-zone zone-blue beat b1">
+                        <div class="c3d-hero-field">
                             <span class="c3d-kicker text-yellow">MANZANAS ATÍPICAS</span>
-                            <div class="c3d-ring-pair">
-                                <div class="ring-box">
-                                    <svg viewBox="0 0 130 130" class="ring-svg" aria-hidden="true">
-                                        <circle cx="65" cy="65" r="52" class="ring-bg"/>
-                                        <circle cx="65" cy="65" r="52" class="ring-fg-yellow" id="ring-atipicas"/>
-                                    </svg>
-                                    <strong class="ring-val" id="s7-atip-pct">89,4%</strong>
-                                </div>
-                                <div class="c3d-nums">
-                                    <strong class="mega-num-c3d" id="s7-atip-dispo">5.079</strong>
-                                    <span>con disposición</span>
-                                </div>
+                            <div class="c3d-hero-val">
+                                <strong class="mega-num-c3d" id="s7-atip-dispo">5.079</strong>
+                                <span class="c3d-hero-lbl">manzanas con disposición</span>
                             </div>
-                            <div class="c3d-mini-row">
-                                <span><strong id="s7-atip-trazadas">2.558</strong> LFI / LIB</span>
-                                <span><strong id="s7-atip-total">5.681</strong> universo</span>
+                            <div class="c3d-meter" aria-hidden="true">
+                                <span class="c3d-meter-fill fill-yellow" id="c3d-bar-atip"></span>
+                            </div>
+                        </div>
+                        <div class="c3d-sub-bands">
+                            <div class="c3d-sub-cell sc-blue-mid">
+                                <strong class="c3d-sub-num text-yellow" id="s7-atip-trazadas">2.558</strong>
+                                <span class="c3d-sub-lbl">trazados LFI / LIB</span>
+                            </div>
+                            <div class="c3d-sub-cell sc-blue-deep">
+                                <strong class="c3d-sub-num" id="s7-atip-total">5.681</strong>
+                                <span class="c3d-sub-lbl">manzanas en universo</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="c3d-half half-yellow">
-                        <div class="c3d-block beat b2">
-                            <span class="c3d-kicker">TRONERAS</span>
-                            <div class="c3d-ring-pair">
-                                <div class="ring-box">
-                                    <svg viewBox="0 0 130 130" class="ring-svg" aria-hidden="true">
-                                        <circle cx="65" cy="65" r="52" class="ring-bg-dark"/>
-                                        <circle cx="65" cy="65" r="52" class="ring-fg-navy" id="ring-troneras"/>
-                                    </svg>
-                                    <strong class="ring-val" id="s7-tron-pct">75,1%</strong>
-                                </div>
-                                <div class="c3d-nums">
-                                    <strong class="mega-num-c3d" id="s7-tron-listas">3.195</strong>
-                                    <span>listas para C3D</span>
-                                </div>
+                    <!-- BLOQUE DERECHO / INFERIOR: TRONERAS -->
+                    <div class="c3d-zone zone-yellow beat b2">
+                        <div class="c3d-hero-field">
+                            <span class="c3d-kicker text-navy">TRONERAS</span>
+                            <div class="c3d-hero-val">
+                                <strong class="mega-num-c3d" id="s7-tron-listas">3.195</strong>
+                                <span class="c3d-hero-lbl">listas para Ciudad 3D</span>
                             </div>
-                            <div class="c3d-mini-row">
-                                <span><strong id="s7-tron-dispo">2.886</strong> con dispo</span>
-                                <span><strong id="s7-tron-total">22.893</strong> mapeadas</span>
+                            <div class="c3d-meter meter-dark" aria-hidden="true">
+                                <span class="c3d-meter-fill fill-navy" id="c3d-bar-tron"></span>
+                            </div>
+                        </div>
+                        <div class="c3d-sub-bands">
+                            <div class="c3d-sub-cell sc-navy">
+                                <strong class="c3d-sub-num text-yellow" id="s7-tron-dispo">2.886</strong>
+                                <span class="c3d-sub-lbl">con disposición</span>
+                            </div>
+                            <div class="c3d-sub-cell sc-ink">
+                                <strong class="c3d-sub-num text-sky" id="s7-tron-total">22.893</strong>
+                                <span class="c3d-sub-lbl">troneras mapeadas</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="c3d-seam-badge">CIUDAD 3D</div>
             </section>
 
             <!-- 8/9 · RESUMEN 2026 (4 FRANJAS SÓLIDAS FULL-BLEED DE COLOR A SANGRE) -->

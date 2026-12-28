@@ -1400,16 +1400,12 @@ function runSlideChoreography(idx) {
   }
 
   if (idx === 6 && ciudad3d) {
-    animateSvgRing('ring-atipicas', ciudad3d.atipicas_pct, 52);
-    animateSvgRing('ring-troneras', ciudad3d.troneras_listas_pct, 52);
-    animateNumber(document.getElementById('s7-atip-pct'), 0, ciudad3d.atipicas_pct, 920, (v) => `${fmtDec(v, 1)}%`, 100);
-    playSlidingNumber(document.getElementById('s7-atip-dispo'), fmtInt(ciudad3d.atipicas_con_dispo), { staggerMs: 52, baseDelayMs: 90 });
+    playSlidingNumber(document.getElementById('s7-atip-dispo'), fmtInt(ciudad3d.atipicas_con_dispo), { staggerMs: 52, baseDelayMs: 60 });
+    playSlidingNumber(document.getElementById('s7-tron-listas'), fmtInt(ciudad3d.troneras_listas_c3d), { staggerMs: 52, baseDelayMs: 130 });
     animateNumber(document.getElementById('s7-atip-trazadas'), 0, ciudad3d.atipicas_trazadas, 840, fmtInt, 160);
-    animateNumber(document.getElementById('s7-atip-total'), 0, ciudad3d.atipicas_total, 840, fmtInt, 200);
-    animateNumber(document.getElementById('s7-tron-pct'), 0, ciudad3d.troneras_listas_pct, 920, (v) => `${fmtDec(v, 1)}%`, 150);
-    playSlidingNumber(document.getElementById('s7-tron-listas'), fmtInt(ciudad3d.troneras_listas_c3d), { staggerMs: 52, baseDelayMs: 150 });
-    animateNumber(document.getElementById('s7-tron-dispo'), 0, ciudad3d.troneras_dispo, 840, fmtInt, 190);
-    animateNumber(document.getElementById('s7-tron-total'), 0, ciudad3d.troneras_total_geom, 840, fmtInt, 230);
+    animateNumber(document.getElementById('s7-atip-total'), 0, ciudad3d.atipicas_total, 840, fmtInt, 210);
+    animateNumber(document.getElementById('s7-tron-dispo'), 0, ciudad3d.troneras_dispo, 840, fmtInt, 210);
+    animateNumber(document.getElementById('s7-tron-total'), 0, ciudad3d.troneras_total_geom, 840, fmtInt, 260);
   }
 
   if (idx === 7) {
@@ -1495,16 +1491,18 @@ function renderAll(data) {
   document.getElementById('s6-m2-ampl').textContent  = fmtCompactM2(ciudad.m2_ampliar);
   renderCabaMap(ciudad);
 
-  // 7/9 Ciudad 3D (cero DGEUI)
+  // 7/9 Ciudad 3D (puros números, cero porcentajes, cero DGEUI)
   if (ciudad3d) {
-    document.getElementById('s7-atip-pct').textContent = `${fmtDec(ciudad3d.atipicas_pct, 1)}%`;
     document.getElementById('s7-atip-dispo').textContent = fmtInt(ciudad3d.atipicas_con_dispo);
     document.getElementById('s7-atip-trazadas').textContent = fmtInt(ciudad3d.atipicas_trazadas);
     document.getElementById('s7-atip-total').textContent = fmtInt(ciudad3d.atipicas_total);
-    document.getElementById('s7-tron-pct').textContent = `${fmtDec(ciudad3d.troneras_listas_pct, 1)}%`;
     document.getElementById('s7-tron-listas').textContent = fmtInt(ciudad3d.troneras_listas_c3d);
     document.getElementById('s7-tron-dispo').textContent = fmtInt(ciudad3d.troneras_dispo);
     document.getElementById('s7-tron-total').textContent = fmtInt(ciudad3d.troneras_total_geom);
+    const barAtip = document.getElementById('c3d-bar-atip');
+    const barTron = document.getElementById('c3d-bar-tron');
+    if (barAtip) barAtip.style.width = `${Math.min(100, Math.max(12, (ciudad3d.atipicas_con_dispo / Math.max(1, ciudad3d.atipicas_total)) * 100)).toFixed(1)}%`;
+    if (barTron) barTron.style.width = `${Math.min(100, Math.max(12, (ciudad3d.troneras_listas_c3d / Math.max(1, ciudad3d.troneras_wf_total)) * 100)).toFixed(1)}%`;
   }
 
   // 8/9 Resumen 2026 (4 pilares coherentes)
