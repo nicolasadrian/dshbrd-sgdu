@@ -1232,6 +1232,102 @@ function updatePlayIcon() {
   btnPlayToggle.setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reanudar');
 }
 
+const THEME_HEX = {
+  blue: '#0076bb',
+  navy: '#004571',
+  sky: '#009fe3',
+  emerald: '#047857',
+  yellow: '#FFD700',
+  'split-c3d': '#004571'
+};
+let wakeLockSentinel = null;
+let autoFullscreenTried = false;
+
+const isMobileViewport = () =>
+  window.matchMedia('(max-width: 1024px) and (pointer: coarse)').matches ||
+  ('ontouchstart' in window && window.innerWidth <= 1024);
+
+const isFullscreenActive = () =>
+  Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+
+const supportsFullscreen = () =>
+  Boolean(
+    document.fullscreenEnabled ||
+    document.webkitFullscreenEnabled ||
+    document.documentElement?.requestFullscreen ||
+    document.documentElement?.webkitRequestFullscreen
+  );
+
+async function requestScreenWakeLock() {
+  if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+  if (wakeLockSentinel && !wakeLockSentinel.released) return;
+  try {
+    wakeLockSentinel = await navigator.wakeLock.request('screen');
+    wakeLockSentinel.addEventListener('release', () => {
+      wakeLockSentinel = null;
+    });
+  } catch {
+    // Algunos navegadores bloquean Wake Lock sin gesto previo o en modo ahorro
+  }
+}
+
+async function releaseScreenWakeLock() {
+  if (!wakeLockSentinel) return;
+  try {
+    await wakeLockSentinel.release();
+  } catch {}
+  wakeLockSentinel = null;
+}
+
+function syncWakeLock() {
+  const duration = Number(slides[currentSlide]?.dataset.duration || 0);
+  if (isPlaying && duration > 0 && document.visibilityState === 'visible') {
+    requestScreenWakeLock();
+  } else {
+    releaseScreenWakeLock();
+  }
+}
+
+async function enterFullscreen() {
+  if (isFullscreenActive()) return;
+  const el = document.documentElement;
+  try {
+    if (el.requestFullscreen) {
+      await el.requestFullscreen({ navigationUI: 'hide' });
+    } else if (el.webkitRequestFullscreen) {
+      el.webkitRequestFullscreen();
+    }
+  } catch {
+    // iOS Safari o políticas del navegador pueden no permitir Fullscreen API
+  }
+}
+
+async function exitFullscreen() {
+  if (!isFullscreenActive()) return;
+  try {
+    if (document.exitFullscreen) await document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  } catch {}
+}
+
+function updateFullscreenIcon() {
+  const btn = document.getElementById('btn-fullscreen');
+  const icEnter = document.getElementById('icon-fs-enter');
+  const icExit = document.getElementById('icon-fs-exit');
+  if (!btn) return;
+  const active = isFullscreenActive();
+  if (icEnter) icEnter.style.display = active ? 'none' : 'block';
+  if (icExit) icExit.style.display = active ? 'block' : 'none';
+  btn.setAttribute('aria-label', active ? 'Salir de pantalla completa' : 'Pantalla completa');
+  btn.title = active ? 'Salir de pantalla completa' : 'Pantalla completa';
+}
+
+function maybeEnterMobileFullscreen() {
+  if (autoFullscreenTried || !isMobileViewport() || isFullscreenActive()) return;
+  autoFullscreenTried = true;
+  enterFullscreen();
+}
+
 function setPlaying(nextState) {
   isPlaying = nextState;
   updatePlayIcon();
@@ -1242,6 +1338,7 @@ function setPlaying(nextState) {
     cancelAnimationFrame(progressRaf);
     progressRaf = null;
   }
+  syncWakeLock();
 }
 
 function scheduleProgressTick() {
@@ -1299,8 +1396,14 @@ function goToSlide(nextIdx) {
     }
   });
 
-  appEl.dataset.theme = activeSlide.dataset.theme || 'blue';
+  const themeKey = activeSlide.dataset.theme || 'blue';
+  appEl.dataset.theme = themeKey;
   appEl.dataset.slide = String(currentSlide);
+  const metaTheme = document.getElementById('meta-theme-color');
+  if (metaTheme && THEME_HEX[themeKey]) {
+    metaTheme.setAttribute('content', THEME_HEX[themeKey]);
+    document.body.style.backgroundColor = THEME_HEX[themeKey];
+  }
 
   const segs = Array.from(progressTrack.children);
   segs.forEach((seg, i) => {
@@ -1319,6 +1422,7 @@ function goToSlide(nextIdx) {
   runSlideChoreography(currentSlide);
   syncSwappingTexts(activeSlide);
   scheduleProgressTick();
+  syncWakeLock();
 }
 
 function animateSvgRing(id, pct, radius = 52) {
@@ -2107,10 +2211,36 @@ function setShareFeedback(msg) {
    INTERACTIONS (Zero Prev/Next Buttons · Full Tap / Swipe / Wheel / Keys)
    ========================================================================== */
 function bindInteractions() {
-  document.getElementById('btn-start')?.addEventListener('click', (e) => { e.stopPropagation(); goToSlide(1); });
+  const btnFs = document.getElementById('btn-fullscreen');
+  if (btnFs && supportsFullscreen()) {
+    btnFs.style.display = 'inline-flex';
+    btnFs.addEventListener('click', (e) => {
+      e.stopPropagation();
+      autoFullscreenTried = true;
+      if (isFullscreenActive()) exitFullscreen();
+      else enterFullscreen();
+      syncWakeLock();
+    });
+    document.addEventListener('fullscreenchange', updateFullscreenIcon);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenIcon);
+    updateFullscreenIcon();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncWakeLock();
+    else releaseScreenWakeLock();
+  });
+
+  document.getElementById('btn-start')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    maybeEnterMobileFullscreen();
+    requestScreenWakeLock();
+    goToSlide(1);
+  });
   document.getElementById('btn-restart')?.addEventListener('click', (e) => {
     e.stopPropagation();
     emitParticleBurst(e.currentTarget, ['#FFD700', '#FFFFFF', '#009fe3'], 12);
+    maybeEnterMobileFullscreen();
     setPlaying(true);
     goToSlide(0);
   });
@@ -2166,6 +2296,8 @@ function bindInteractions() {
   stage.addEventListener('touchend', (e) => {
     clearTimeout(holdTimer);
     if (!touchStartT) return;
+    maybeEnterMobileFullscreen();
+    if (isPlaying) requestScreenWakeLock();
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     const dt = performance.now() - touchStartT;
