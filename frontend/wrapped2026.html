@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SGDU Wrapped 2026</title>
+    <meta name="description" content="Resumen interactivo 2026 de la Secretaría de Gestión y Desarrollo Urbano (GCBA).">
+    <meta property="og:title" content="SGDU Wrapped 2026 · Mejora constante">
+    <meta property="og:description" content="Un año de mejora constante en la Secretaría de Gestión y Desarrollo Urbano.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0076bb">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Archivo:wght@600;700;800&family=Readex+Pro:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/wrapped2026.css">
+</head>
+<body>
+    <div id="wrapped-app" class="wrapped-app" data-theme="blue" data-slide="0">
+        <!-- Animate UI Bubble Background (5 burbujas en órbita + 6ª interactiva con física spring) -->
+        <div id="au-bubble-bg" class="au-bubble-bg" aria-hidden="true">
+            <div class="au-bubble-layer">
+                <div class="au-bubble-orb au-b1"></div>
+                <div class="au-bubble-orbit au-b2-orbit"><div class="au-bubble-orb au-b2"></div></div>
+                <div class="au-bubble-orbit au-b3-orbit"><div class="au-bubble-orb au-b3"></div></div>
+                <div class="au-bubble-orb au-b4"></div>
+                <div class="au-bubble-orbit au-b5-orbit"><div class="au-bubble-orb au-b5"></div></div>
+                <div class="au-bubble-orb au-bubble-interactive"></div>
+            </div>
+        </div>
+
+        <!-- Fondo geométrico arquitectónico limpio (portada y cierre) -->
+        <div class="poster-bg" aria-hidden="true">
+            <div class="pb-slash"></div>
+            <div class="pb-block"></div>
+        </div>
+
+        <!-- Barra superior Stories (sin botones atrás/adelante) -->
+        <header class="top-chrome" aria-label="Progreso">
+            <div class="progress-track" id="progress-track" role="tablist" aria-label="Pantallas"></div>
+            <div class="top-bar">
+                <div class="brand-lockup">
+                    <img src="assets/logo-ba.svg" alt="Buenos Aires Ciudad" class="brand-logo" onerror="this.style.display='none'">
+                    <span class="brand-name">SGDU 2026</span>
+                </div>
+                <div class="top-meta">
+                    <span id="corte-badge" class="corte-label">Octubre 2026</span>
+                    <button type="button" id="btn-play-toggle" class="icon-btn" data-au-magnetic data-au-strength="0.3" aria-label="Pausar" title="Pausar / Reanudar">
+                        <svg id="icon-pause" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>
+                        <svg id="icon-play" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </button>
+                    <span id="slide-counter" class="slide-counter" aria-live="polite">1/9</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 9 pantallas Póster Full-Bleed · El dato llena el 100% · CERO cards · CERO scroll vertical -->
+        <main id="stage" class="stage" aria-live="polite">
+
+            <!-- 1/9 · PORTADA FULL-BLEED (2026 MONUMENTAL + CINTA MARQUEE A SANGRE) -->
+            <section class="slide is-active slide-cover" data-index="0" data-theme="blue" data-duration="5400" aria-label="Portada SGDU 2026">
+                <div class="cover-inner">
+                    <span class="cover-kicker beat b1">SECRETARÍA DE GESTIÓN Y DESARROLLO URBANO · GCBA</span>
+                    <div class="cover-year-row" aria-label="SGDU 2026">
+                        <span class="year-pop yp1">2</span><span class="year-pop yp2">0</span><span class="year-pop yp3">2</span><span class="year-pop yp4">6</span>
+                    </div>
+                    <div class="cover-foot">
+                        <h1 class="cover-h1">
+                            <span class="mask-line"><span class="beat b2" data-au-split="words" data-au-delay="120" data-au-step="65">Un año de</span></span>
+                            <span class="mask-line"><span class="au-highlight-text ht-yellow beat b3" data-au-swap='["mejora constante.","menos stock.","más velocidad.","ciudad 3D."]' data-au-swap-duration="2300" data-au-swap-stagger="38">mejora constante.</span></span>
+                        </h1>
+                        <button type="button" class="btn-cta-yellow au-shine-btn beat b4" id="btn-start" data-au-ripple data-au-magnetic>
+                            Empezar
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cinta cinética horizontal full-bleed pegada al borde inferior -->
+                <div class="cover-marquee" aria-hidden="true">
+                    <div class="marquee-track">
+                        <span>−80,9% STOCK</span><i>·</i>
+                        <span>85.915 RESUELTOS</span><i>·</i>
+                        <span>−52,3% TIEMPOS</span><i>·</i>
+                        <span>8 DE 8 GERENCIAS</span><i>·</i>
+                        <span>2,66 M m²</span><i>·</i>
+                        <span>CIUDAD 3D</span><i>·</i>
+                        <span>−80,9% STOCK</span><i>·</i>
+                        <span>85.915 RESUELTOS</span><i>·</i>
+                        <span>−52,3% TIEMPOS</span><i>·</i>
+                        <span>8 DE 8 GERENCIAS</span><i>·</i>
+                        <span>2,66 M m²</span><i>·</i>
+                        <span>CIUDAD 3D</span><i>·</i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2/9 · ESCALA (SKYLINE FULL-BLEED 100% ANCHO Y ALTO + NÚMERO GIGANTE) -->
+            <section class="slide slide-scale" data-index="1" data-theme="navy" data-duration="6200" aria-label="Expedientes resueltos">
+                <div class="scale-top">
+                    <div class="scale-main">
+                        <strong class="mega-num" id="s2-total">85.915</strong>
+                        <h2 class="h2-punch beat b2" data-au-split="words" data-au-delay="120" data-au-step="55">expedientes resueltos.</h2>
+                    </div>
+
+                    <div class="open-stats beat b2">
+                        <div class="open-stat">
+                            <strong class="text-yellow" id="s2-tasa">108,4%</strong>
+                            <span>tasa de salida</span>
+                        </div>
+                        <div class="open-stat">
+                            <strong id="s2-efectivos">53.799</strong>
+                            <span>efectivos</span>
+                        </div>
+                        <div class="open-stat">
+                            <strong class="text-sky" id="s2-analistas">310</strong>
+                            <span>analistas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scale-skyline beat b3">
+                    <div class="skyline-meta">
+                        <span>RITMO MENSUAL</span>
+                        <strong class="text-yellow au-shimmer" id="s2-peak-note">Récord Sep · 6.926</strong>
+                    </div>
+                    <div id="chart-pulso" class="bars-floor"></div>
+                </div>
+            </section>
+
+            <!-- 3/9 · EL HITO — STOCK (CURVA FULL-BLEED DE BORDE A BORDE · CELESTE BA) -->
+            <section class="slide slide-stock" data-index="2" data-theme="sky" data-duration="8200" aria-label="Baja del stock">
+                <div class="stock-top">
+                    <div class="stock-left">
+                        <h2 class="h2-big">
+                            <span class="mask-line"><span class="beat b1" data-au-split="words" data-au-delay="40" data-au-step="65">Dimos vuelta</span></span>
+                            <span class="mask-line"><span class="au-highlight-text ht-yellow beat b2" data-au-split="words" data-au-delay="160" data-au-step="70">el stock.</span></span>
+                        </h2>
+                        <span class="stock-racha au-shimmer beat b2" id="s3-racha-pill">7 meses seguidos bajando</span>
+                    </div>
+                    <div class="stock-right beat b1">
+                        <strong class="mega-num" id="s3-pct">−80,9%</strong>
+                        <span class="stock-flow" id="s3-flow-pill">10.330 → 1.971</span>
+                    </div>
+                </div>
+
+                <div class="stock-chart-box beat b3">
+                    <div id="chart-stock" class="stock-svg-holder"></div>
+                </div>
+
+                <div class="stock-timeline beat b3">
+                    <div class="tl-live" aria-live="polite">
+                        <span id="scrub-mes" class="d-mes">Octubre</span>
+                        <strong id="scrub-val" class="d-val">1.971</strong>
+                        <span id="scrub-delta" class="d-delta">−80,9%</span>
+                    </div>
+                    <div id="stock-month-pills" class="dock-months" role="group" aria-label="Elegir mes"></div>
+                </div>
+            </section>
+
+            <!-- 4/9 · 8 DE 8 GERENCIAS (8 FRANJAS DE COLOR FULL-BLEED A PANTALLA COMPLETA) -->
+            <section class="slide slide-eight" data-index="3" data-theme="navy" data-duration="6800" aria-label="8 de 8 gerencias">
+                <div class="eight-top">
+                    <h2 class="eight-h2">
+                        <span class="mask-line"><span class="beat b1">8 de 8 <em class="au-highlight-text ht-yellow">bajaron stock.</em></span></span>
+                    </h2>
+                    <div class="eight-right beat b2">
+                        <strong class="eight-abs text-yellow" id="s4-absorbidos">−6.441</strong>
+                        <span>absorbidos</span>
+                    </div>
+                </div>
+
+                <div id="chart-gerencias" class="gerencias-bands beat b3"></div>
+            </section>
+
+            <!-- 5/9 · VELOCIDAD (6 BLOQUES DE ACELERACIÓN FULL-BLEED EN ESMERALDA) -->
+            <section class="slide slide-speed" data-index="4" data-theme="emerald" data-duration="7200" aria-label="Tiempos de tramitación">
+                <div class="speed-top">
+                    <div class="speed-main">
+                        <strong class="mega-num text-yellow" id="s5-tiempos-pct">−52,3%</strong>
+                        <div class="speed-copy beat b2">
+                            <h2 class="h2-punch" data-au-split="words" data-au-delay="120" data-au-step="55">en tiempos de gestión.</h2>
+                            <span id="s5-tiempos-sub">30,0 → 14,3 días · sin trámites automáticos</span>
+                        </div>
+                    </div>
+                    <div class="open-stat speed-subs-stat beat b2">
+                        <strong class="text-yellow" id="s5-subs-pct">−38,8%</strong>
+                        <span id="s5-subs-desc">subsanaciones</span>
+                    </div>
+                </div>
+
+                <div id="chart-tratas-speed" class="speed-wall beat b3"></div>
+            </section>
+
+            <!-- 6/9 · LA CIUDAD EN OBRA (RECORRIDO AUTOMÁTICO: TOTAL CABA → TOP 5 BARRIOS) -->
+            <section class="slide slide-m2" data-index="5" data-theme="navy" data-duration="11200" aria-label="Metros cuadrados permisados por barrio">
+                <div class="m2-head">
+                    <div class="m2-top">
+                        <div class="m2-hero">
+                            <strong class="m2-big-num" id="s6-m2-exact">2.663.209</strong>
+                            <h2 class="m2-sub beat b2" data-au-split="words" data-au-delay="120" data-au-step="55">m² permisados.</h2>
+                        </div>
+                        <div class="open-stats beat b2">
+                            <div class="open-stat">
+                                <strong id="s6-permisos-inline">1.690</strong>
+                                <span>permisos</span>
+                            </div>
+                            <div class="open-stat">
+                                <strong class="text-sky" id="s6-conformes">936</strong>
+                                <span>conformes</span>
+                            </div>
+                            <div class="open-stat">
+                                <strong class="text-yellow" id="s6-barrios-activos">48/48</strong>
+                                <span>barrios</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m2-mix beat b2">
+                        <div class="mix-bar" aria-hidden="true">
+                            <span class="mix-seg seg-nueva" id="seg-nueva"></span>
+                            <span class="mix-seg seg-modif" id="seg-modif"></span>
+                            <span class="mix-seg seg-ampl" id="seg-ampl"></span>
+                        </div>
+                        <div class="mix-legend">
+                            <span><i class="swatch sw-sky"></i><strong id="s6-m2-nueva">1,48 M</strong> obra nueva</span>
+                            <span><i class="swatch sw-white"></i><strong id="s6-m2-modif">840k</strong> modif.</span>
+                            <span><i class="swatch sw-yellow"></i><strong id="s6-m2-ampl">339k</strong> ampl.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Escenario animado: 1º toda la ciudad (48 barrios) → 2º recorrido barrio por barrio del Top 5 -->
+                <div class="caba-arena beat b3">
+                    <div class="caba-map-stage">
+                        <div id="caba-map-holder" class="caba-map-holder" role="img" aria-label="Mapa de los 48 barrios de la Ciudad de Buenos Aires destacando el Top 5 en m² permisados"></div>
+                        <div class="caba-map-scale" aria-hidden="true">
+                            <span>− m²</span>
+                            <i class="caba-scale-bar"></i>
+                            <span>+ m²</span>
+                        </div>
+                    </div>
+
+                    <div class="caba-inspector" id="caba-inspector">
+                        <div class="caba-spot-content" id="caba-spot-content">
+                            <div class="caba-spot-top">
+                                <span class="caba-spot-kicker" id="s6-b-kicker">CABA · 48/48 BARRIOS</span>
+                                <h3 class="caba-spot-name" id="s6-b-name">Toda la Ciudad</h3>
+                            </div>
+
+                            <div class="caba-spot-metric">
+                                <strong class="caba-spot-m2" id="s6-b-m2">2.663.209 m²</strong>
+                                <span class="caba-spot-share" id="s6-b-share">permisados en 2026</span>
+                            </div>
+
+                            <div class="caba-spot-stats">
+                                <div class="caba-stat">
+                                    <strong id="s6-b-perm">1.690</strong>
+                                    <span>permisos</span>
+                                </div>
+                                <div class="caba-stat">
+                                    <strong class="text-sky" id="s6-b-conf">936</strong>
+                                    <span>conformes</span>
+                                </div>
+                                <div class="caba-stat">
+                                    <strong class="text-yellow" id="s6-b-nueva">1,48 M m²</strong>
+                                    <span>obra nueva</span>
+                                </div>
+                            </div>
+
+                            <div class="caba-spot-mix" aria-hidden="true">
+                                <span class="mix-seg seg-nueva" id="s6-b-seg-nueva"></span>
+                                <span class="mix-seg seg-modif" id="s6-b-seg-modif"></span>
+                                <span class="mix-seg seg-ampl" id="s6-b-seg-ampl"></span>
+                            </div>
+                        </div>
+
+                        <div class="caba-top-dock">
+                            <span class="caba-dock-lbl">TOP 5 EN M² PERMISADOS</span>
+                            <div class="caba-story-steps" id="caba-story-steps" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7/9 · CIUDAD 3D (CORTE DIAGONAL FULL-BLEED AZUL / AMARILLO) -->
+            <section class="slide slide-c3d" data-index="6" data-theme="split-c3d" data-duration="7000" aria-label="Ciudad 3D">
+                <div class="c3d-diagonal-bg" aria-hidden="true">
+                    <div class="c3d-poly-yellow"></div>
+                </div>
+
+                <div class="c3d-grid">
+                    <div class="c3d-half half-blue">
+                        <div class="c3d-block beat b1">
+                            <span class="c3d-kicker text-yellow">MANZANAS ATÍPICAS</span>
+                            <div class="c3d-ring-pair">
+                                <div class="ring-box">
+                                    <svg viewBox="0 0 130 130" class="ring-svg" aria-hidden="true">
+                                        <circle cx="65" cy="65" r="52" class="ring-bg"/>
+                                        <circle cx="65" cy="65" r="52" class="ring-fg-yellow" id="ring-atipicas"/>
+                                    </svg>
+                                    <strong class="ring-val" id="s7-atip-pct">80,2%</strong>
+                                </div>
+                                <div class="c3d-nums">
+                                    <strong class="mega-num-c3d" id="s7-atip-dispo">4.557</strong>
+                                    <span>con disposición</span>
+                                </div>
+                            </div>
+                            <div class="c3d-mini-row">
+                                <span><strong id="s7-atip-trazadas">2.121</strong> LFI / LIB</span>
+                                <span><strong id="s7-atip-total">5.679</strong> universo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c3d-half half-yellow">
+                        <div class="c3d-block beat b2">
+                            <span class="c3d-kicker">TRONERAS</span>
+                            <div class="c3d-ring-pair">
+                                <div class="ring-box">
+                                    <svg viewBox="0 0 130 130" class="ring-svg" aria-hidden="true">
+                                        <circle cx="65" cy="65" r="52" class="ring-bg-dark"/>
+                                        <circle cx="65" cy="65" r="52" class="ring-fg-navy" id="ring-troneras"/>
+                                    </svg>
+                                    <strong class="ring-val" id="s7-tron-pct">91,2%</strong>
+                                </div>
+                                <div class="c3d-nums">
+                                    <strong class="mega-num-c3d" id="s7-tron-listas">2.939</strong>
+                                    <span>listas para C3D</span>
+                                </div>
+                            </div>
+                            <div class="c3d-mini-row">
+                                <span><strong id="s7-tron-dispo">2.886</strong> con dispo</span>
+                                <span><strong id="s7-tron-total">22.893</strong> mapeadas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="c3d-seam-badge">CIUDAD 3D</div>
+            </section>
+
+            <!-- 8/9 · RESUMEN 2026 (4 FRANJAS SÓLIDAS FULL-BLEED DE COLOR A SANGRE) -->
+            <section class="slide slide-recap" data-index="7" data-theme="navy" data-duration="7000" aria-label="Resumen 2026">
+                <div class="recap-head">
+                    <h2 class="recap-h2">
+                        <span class="mask-line"><span class="beat b1" data-au-split="words" data-au-delay="40" data-au-step="60">2026 en resumen.</span></span>
+                    </h2>
+                    <span class="recap-corte beat b2" id="poster-corte">OCTUBRE 2026</span>
+                </div>
+
+                <div class="recap-bands">
+                    <div class="recap-band rb-navy beat b1">
+                        <div class="rb-inner">
+                            <strong class="rr-num text-yellow" id="p-stock">−80,9%</strong>
+                            <div class="rr-info">
+                                <span class="rr-title">Stock acumulado</span>
+                                <span class="rr-sub" id="p-stock-sub">10.330 → 1.971 expedientes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recap-band rb-emerald beat b2">
+                        <div class="rb-inner">
+                            <strong class="rr-num text-yellow" id="p-tiempos">−52,3%</strong>
+                            <div class="rr-info">
+                                <span class="rr-title">Tiempos de gestión</span>
+                                <span class="rr-sub" id="p-tiempos-sub">30,0 → 14,3 días · sin automáticos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recap-band rb-blue beat b3">
+                        <div class="rb-inner">
+                            <strong class="rr-num" id="p-resueltos">85.915</strong>
+                            <div class="rr-info">
+                                <span class="rr-title">Expedientes resueltos</span>
+                                <span class="rr-sub" id="p-resueltos-sub">108,4% tasa de salida · 310 analistas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recap-band rb-yellow beat b4">
+                        <div class="rb-inner">
+                            <strong class="rr-num text-navy" id="p-m2">2,66 M m²</strong>
+                            <div class="rr-info">
+                                <span class="rr-title">Ciudad permisada y 3D</span>
+                                <span class="rr-sub" id="p-c3d">4.557 atípicas · 2.939 troneras C3D</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9/9 · CIERRE POSITIVO, AGRADECIMIENTO Y 2027 (PÓSTER MONUMENTAL) -->
+            <section class="slide slide-closing" data-index="8" data-theme="navy" data-duration="0" aria-label="Agradecimiento y 2027">
+                <div class="closing-wrap" id="closing-hero">
+                    <span class="closing-pill au-shimmer beat b1">2026 → 2027 · EQUIPO SGDU</span>
+
+                    <h2 class="closing-h2">
+                        <span class="mask-line"><span class="beat b1" data-au-split="words" data-au-delay="60" data-au-step="65">Gracias por</span></span>
+                        <span class="mask-line"><span class="au-highlight-text ht-yellow beat b2" data-au-split="words" data-au-delay="180" data-au-step="70">hacerlo posible.</span></span>
+                    </h2>
+
+                    <div class="closing-message beat b3">
+                        <p>Detrás de cada número hubo un equipo que eligió mejorar todos los días.</p>
+                        <div class="closing-2027">
+                            <span class="closing-2027-prefix">Vamos por un 2027</span>
+                            <span class="closing-swap" data-au-swap='["todavía mejor.","más ágil.","más simple.","en equipo."]' data-au-swap-duration="2200" data-au-swap-stagger="34">todavía mejor.</span>
+                        </div>
+                    </div>
+
+                    <div class="closing-actions beat b4">
+                        <button type="button" class="btn-cta-yellow au-shine-btn" id="btn-restart" data-au-ripple data-au-magnetic>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                            Repetir
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script type="module" src="./src/wrapped2026.js"></script>
+</body>
+</html>

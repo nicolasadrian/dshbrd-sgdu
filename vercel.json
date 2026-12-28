@@ -17,6 +17,10 @@
       "dest": "/permisosdeobra.html"
     },
     {
+      "src": "/wrapped2026/?",
+      "dest": "/wrapped2026.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/$1"
     }
